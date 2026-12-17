@@ -88,7 +88,7 @@ export function usePathProgress(ref) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const steps = [...el.querySelectorAll('.step')]
+    const steps = [...el.querySelectorAll('[data-step]')]
     let raf = 0
     const update = () => {
       raf = 0

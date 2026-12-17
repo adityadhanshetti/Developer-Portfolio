@@ -1,36 +1,53 @@
 import { useRef } from 'react'
 import { activity, faq, log, origin, path, person, posts, projects, stack } from '../content'
 import { usePathProgress } from '../hooks'
+import { LEVEL, btn, chip, cx, display, eyebrow, h2, lead, linkU, mono, nudgeDown, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import { CopyEmail, LiveTime } from './chrome'
 import { ArrowDown, ArrowUpRight, Plus } from './Icons'
+import Row from './Row'
 
 const Chapter = ({ n, label }) => (
-  <p className="eyebrow"><b className="num">{n}</b><i />{label}</p>
+  <p className={eyebrow}>
+    <b className="font-medium tabular-nums text-accent-text">{n}</b>
+    <i className="h-px w-6 bg-line-strong" />
+    {label}
+  </p>
 )
 const stagger = (i) => ({ '--d': Math.min(i, 6) })
+const step = (i) => ({ '--i': i })
 
 /* 01 — Hello */
 export function Hero() {
+  const cell = 'flex min-w-0 flex-col gap-2 border-line px-5 py-4 max-md:border-t max-md:first:border-t-0 md:border-l md:first:border-l-0'
+  const value = 'm-0 text-sm leading-5 text-text'
   return (
-    <section id="top" data-chapter="top" className="row row-hero">
-      <div className="hero-leak" aria-hidden="true" />
-      <div className="col">
-        <div className="enter" style={{ '--i': 0 }}><Chapter n="01" label="Hello" /></div>
-        <h1 className="display enter" style={{ '--i': 1 }}>I design and build web products, start to finish</h1>
-        <p className="lead enter" style={{ '--i': 2 }}>
-          This page is the short version of how I got here, what I have built and how I work. Read it top to bottom, or jump to any chapter.
-        </p>
-        <div className="flex flex-wrap gap-3 enter" style={{ '--i': 3 }}>
-          <a className="btn btn-primary" href="#story">Read the story<ArrowDown className="nudge-down" /></a>
-          <a className="btn btn-secondary" href="#contact">Get in touch</a>
-        </div>
-        <div className="now enter" style={{ '--i': 4 }}>
-          <div><span className="mono">Local time</span><p><LiveTime /></p></div>
-          <div><span className="mono">Based in</span><p>{person.location}</p></div>
-          <div><span className="mono">Now listening</span><p>{person.listening}</p></div>
-        </div>
+    <Row
+      id="top"
+      chapter
+      variant="hero"
+      className="overflow-hidden"
+      lead={
+        <div
+          className="pointer-events-none absolute -top-[220px] left-1/2 z-0 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_16%,transparent),transparent)]"
+          aria-hidden="true"
+        />
+      }
+    >
+      <div className={rise} style={step(0)}><Chapter n="01" label="Hello" /></div>
+      <h1 className={cx(display, rise)} style={step(1)}>I design and build web products, start to finish</h1>
+      <p className={cx(lead, rise)} style={step(2)}>
+        This page is the short version of how I got here, what I have built and how I work. Read it top to bottom, or jump to any chapter.
+      </p>
+      <div className={cx('flex flex-wrap gap-3', rise)} style={step(3)}>
+        <a className={btn('primary')} href="#story">Read the story<ArrowDown className={nudgeDown} /></a>
+        <a className={btn('secondary')} href="#contact">Get in touch</a>
       </div>
-    </section>
+      <div className={cx('grid grid-cols-1 md:grid-cols-3', panel, rise)} style={step(4)}>
+        <div className={cell}><span className={mono}>Local time</span><p className={value}><LiveTime /></p></div>
+        <div className={cell}><span className={mono}>Based in</span><p className={value}>{person.location}</p></div>
+        <div className={cell}><span className={mono}>Now listening</span><p className={value}>{person.listening}</p></div>
+      </div>
+    </Row>
   )
 }
 
@@ -40,69 +57,84 @@ export function Story() {
   usePathProgress(ref)
   return (
     <>
-      <section id="story" data-chapter="story" className="row">
-        <div className="col">
-          <Chapter n="02" label="Origin" />
-          <h2 className="h2" data-reveal>{origin.title}</h2>
-          <div className="prose" data-reveal style={stagger(1)}>
-            {origin.body.map((p) => <p key={p}>{p}</p>)}
-          </div>
-          <div className="principles" data-reveal style={stagger(2)}>
-            {origin.principles.map((p) => (
-              <div key={p.t}>
-                <p className="title">{p.t}</p>
-                <p className="small">{p.d}</p>
-              </div>
-            ))}
-          </div>
+      <Row id="story" chapter>
+        <Chapter n="02" label="Origin" />
+        <h2 className={cx(h2(), reveal)} data-reveal>{origin.title}</h2>
+        <div data-reveal className={reveal} style={stagger(1)}>
+          {origin.body.map((p, i) => <p key={p} className={cx(prose, i > 0 && 'mt-4')}>{p}</p>)}
         </div>
-      </section>
-      <section className="row row-tight" aria-label="The path so far">
-        <div className="col">
-          <p className="eyebrow" data-reveal><i />The path so far</p>
-          <div className="path" ref={ref}>
-            <span className="path-fill" aria-hidden="true" />
-            {path.map((s) => (
-              <div className="step" key={s.year}>
-                <span className="mono num">{s.year}</span>
-                <div>
-                  <p className="title">{s.title}</p>
-                  <p className="mono" style={{ marginTop: 2 }}>{s.place}</p>
-                  <p className="small" style={{ marginTop: 8 }}>{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className={cx('grid grid-cols-1 md:grid-cols-3', panel, reveal)} data-reveal style={stagger(2)}>
+          {origin.principles.map((p) => (
+            <div key={p.t} className="flex flex-col gap-2 border-line p-5 max-md:border-t max-md:first:border-t-0 md:border-l md:first:border-l-0">
+              <p className={title}>{p.t}</p>
+              <p className={small}>{p.d}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </Row>
+      <Row variant="tight" aria-label="The path so far">
+        <p className={cx(eyebrow, reveal)} data-reveal><i className="h-px w-6 bg-line-strong" />The path so far</p>
+        <div
+          ref={ref}
+          className="relative mt-2 flex flex-col [--pp:0] before:absolute before:top-2.5 before:bottom-2.5 before:left-1 before:w-px before:bg-line-strong"
+        >
+          <span className="absolute top-2.5 bottom-2.5 left-1 w-px origin-top bg-accent [transform:scaleY(var(--pp))]" aria-hidden="true" />
+          {path.map((s) => (
+            <div
+              key={s.year}
+              data-step
+              className="relative grid grid-cols-1 gap-1 pb-9 pl-8 last:pb-0 md:grid-cols-[84px_1fr] md:gap-4 before:absolute before:top-1.5 before:left-0 before:size-[9px] before:rounded-full before:border before:border-line-strong before:bg-bg before:transition-[background-color,border-color] before:duration-200 before:ease-soft before:lit:border-accent before:lit:bg-accent"
+            >
+              <span className={cx(mono, 'pt-0.5 tabular-nums')}>{s.year}</span>
+              <div>
+                <p className={title}>{s.title}</p>
+                <p className={cx(mono, 'mt-0.5')}>{s.place}</p>
+                <p className={cx(small, 'mt-2')}>{s.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Row>
     </>
   )
 }
 
 /* Small product renders for each project, drawn in code */
+const thumb = 'flex h-[132px] flex-col justify-center gap-2 overflow-hidden rounded-lg border border-line bg-bg p-3 font-mono text-[11px] leading-[14px] text-text-2 md:h-[116px]'
+const bubble = 'm-0 max-w-[78%] rounded-[10px] px-2.5 py-1.5'
+
 function Thumb({ id }) {
   if (id === 'great-ui') {
     return (
-      <div className="thumb" aria-hidden="true">
-        <span className="m-btn">Button</span>
-        <div className="m-row"><span className="m-toggle" /><span>Enabled</span></div>
-        <div className="m-row"><span className="m-bar"><i /></span><span>60</span></div>
+      <div className={thumb} aria-hidden="true">
+        <span className="self-start rounded-md bg-accent px-2.5 py-1 font-medium text-on-accent">Button</span>
+        <div className="flex items-center gap-2.5">
+          <span className="relative h-4 w-7 rounded-full bg-accent after:absolute after:top-0.5 after:right-0.5 after:size-3 after:rounded-full after:bg-on-accent" />
+          <span>Enabled</span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="relative h-1 flex-1 rounded-full bg-raised"><i className="absolute inset-y-0 right-[40%] left-0 rounded-full bg-text-2" /></span>
+          <span>60</span>
+        </div>
       </div>
     )
   }
   if (id === 'ping') {
     return (
-      <div className="thumb" aria-hidden="true">
-        <p className="b">Ready to ship?</p>
-        <p className="b r">Deploying now</p>
-        <p className="b">Nice work</p>
+      <div className={thumb} aria-hidden="true">
+        <p className={cx(bubble, 'bg-raised text-text')}>Ready to ship?</p>
+        <p className={cx(bubble, 'self-end bg-accent text-on-accent')}>Deploying now</p>
+        <p className={cx(bubble, 'bg-raised text-text')}>Nice work</p>
       </div>
     )
   }
   return (
-    <div className="thumb" aria-hidden="true">
-      {[['brief.pdf', '100%'], ['design.fig', '64%'], ['demo.mp4', '28%']].map(([f, w]) => (
-        <div className="f" key={f}><span><b style={{ fontWeight: 400 }}>{f}</b><b style={{ fontWeight: 400 }}>{w}</b></span><i style={{ '--w': w }} /></div>
+    <div className={thumb} aria-hidden="true">
+      {[['brief.pdf', 100], ['design.fig', 64], ['demo.mp4', 28]].map(([f, w]) => (
+        <div className="grid gap-1" key={f}>
+          <span className="flex justify-between"><span>{f}</span><span>{w}%</span></span>
+          <i className="relative block h-[3px] overflow-hidden rounded-full bg-raised"><b className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${w}%` }} /></i>
+        </div>
       ))}
     </div>
   )
@@ -111,25 +143,29 @@ function Thumb({ id }) {
 /* 03 — Work */
 export function Work() {
   return (
-    <section id="work" data-chapter="work" className="row">
-      <div className="col">
-        <Chapter n="03" label="Work" />
-        <h2 className="h2" data-reveal>Things I have built</h2>
-        <div className="cards">
-          {projects.map((p, i) => (
-            <a className="card" key={p.id} href={p.href} data-reveal style={stagger(i)}>
-              <Thumb id={p.id} />
-              <div>
-                <p className="title">{p.title}</p>
-                <p className="small" style={{ marginTop: 4 }}>{p.text}</p>
-                <div className="tags">{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
-              </div>
-              <ArrowUpRight className="arrow" size={18} />
-            </a>
-          ))}
-        </div>
+    <Row id="work" chapter>
+      <Chapter n="03" label="Work" />
+      <h2 className={cx(h2(), reveal)} data-reveal>Things I have built</h2>
+      <div className="flex flex-col gap-4">
+        {projects.map((p, i) => (
+          <a
+            key={p.id}
+            href={p.href}
+            data-reveal
+            style={stagger(i)}
+            className={cx('group/card grid grid-cols-1 items-center gap-5 rounded-2xl border border-line-strong bg-card p-3 transition-[background-color,border-color,opacity,translate] hover:bg-raised md:grid-cols-[176px_1fr_auto] md:pr-5', reveal)}
+          >
+            <Thumb id={p.id} />
+            <div>
+              <p className={title}>{p.title}</p>
+              <p className={cx(small, 'mt-1')}>{p.text}</p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">{p.tags.map((t) => <span className={chip} key={t}>{t}</span>)}</div>
+            </div>
+            <ArrowUpRight size={18} className="text-muted transition-[translate,color] duration-200 ease-soft group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-accent-text max-md:hidden" />
+          </a>
+        ))}
       </div>
-    </section>
+    </Row>
   )
 }
 
@@ -137,20 +173,18 @@ export function Work() {
 export function Craft() {
   return (
     <>
-      <section id="craft" data-chapter="craft" className="row">
-        <div className="col">
-          <Chapter n="04" label="Craft" />
-          <h2 className="h2" data-reveal>The tools I reach for</h2>
-          <div className="stack" data-reveal style={stagger(1)}>
-            {stack.map((g) => (
-              <div key={g.group}>
-                <span className="mono">{g.group}</span>
-                <ul>{g.items.map((it) => <li key={it} className="chip">{it}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+      <Row id="craft" chapter>
+        <Chapter n="04" label="Craft" />
+        <h2 className={cx(h2(), reveal)} data-reveal>The tools I reach for</h2>
+        <div className={cx('grid grid-cols-1 md:grid-cols-2', panel, reveal)} data-reveal style={stagger(1)}>
+          {stack.map((g) => (
+            <div key={g.group} className="flex flex-col gap-3 border-line p-5 max-md:not-first:border-t md:nth-[n+3]:border-t md:even:border-l">
+              <span className={mono}>{g.group}</span>
+              <ul className="m-0 flex list-none flex-wrap gap-2 p-0">{g.items.map((it) => <li key={it} className={chip}>{it}</li>)}</ul>
+            </div>
+          ))}
         </div>
-      </section>
+      </Row>
       <Activity />
     </>
   )
@@ -171,89 +205,98 @@ function makeCells() {
 const CELLS = makeCells()
 
 function Activity() {
-  const cells = CELLS
   return (
-    <section className="row row-tight" aria-label="Activity">
-      <div className="col">
-        <div className="flex flex-wrap items-baseline justify-between gap-2" data-reveal>
-          <p className="title">A year of commits, mostly after dark</p>
-          <p className="mono num">{activity.total} {activity.note}</p>
-        </div>
-        <div className="graph-wrap">
-          <div className="graph" data-reveal role="img" aria-label="Contribution graph, placeholder data">
-            {cells.map((l, i) => <i key={i} data-l={l} style={{ '--c': Math.floor(i / 7) }} />)}
-          </div>
-        </div>
-        <div className="legend mono" aria-hidden="true">
-          Less{[0, 1, 2, 3, 4].map((l) => <i key={l} className="graph-i" data-l={l} style={{ background: l ? `color-mix(in oklab, var(--accent) ${[0, 28, 50, 76, 100][l]}%, var(--raised))` : undefined }} />)}More
+    <Row variant="tight" aria-label="Activity">
+      <div className={cx('flex flex-wrap items-baseline justify-between gap-2', reveal)} data-reveal>
+        <p className={title}>A year of commits, mostly after dark</p>
+        <p className={cx(mono, 'tabular-nums')}>{activity.total} {activity.note}</p>
+      </div>
+      <div className="overflow-x-auto overflow-y-hidden">
+        <div
+          data-reveal
+          role="img"
+          aria-label="Contribution graph, placeholder data"
+          className="group/g grid min-w-[560px] auto-cols-[minmax(0,1fr)] grid-flow-col grid-rows-[repeat(7,auto)] gap-[3px]"
+        >
+          {CELLS.map((l, i) => (
+            <i
+              key={i}
+              style={{ '--c': Math.floor(i / 7) }}
+              className={cx('aspect-square rounded-sm', LEVEL[l], 'transition-opacity duration-[360ms] ease-soft [transition-delay:calc(var(--c)*10ms)] js:opacity-0 js:group-[.in]/g:opacity-100')}
+            />
+          ))}
         </div>
       </div>
-    </section>
+      <div className={cx(mono, 'flex items-center gap-1.5')} aria-hidden="true">
+        Less{LEVEL.map((c, l) => <i key={l} className={cx('size-2.5 rounded-sm', c)} />)}More
+      </div>
+    </Row>
   )
 }
 
 /* 05 — Notes */
 export function Notes() {
   return (
-    <section id="notes" data-chapter="notes" className="row">
-      <div className="col">
-        <Chapter n="05" label="Notes" />
-        <h2 className="h2" data-reveal>What I am learning, in public</h2>
-        <div className="posts" data-reveal style={stagger(1)}>
-          {posts.map((p) => (
-            <a className="post" key={p.title} href={p.href}>
-              <span className="mono num">{p.date}</span>
-              <span className="t">{p.title}</span>
-              <span className="chip">{p.tag}</span>
-            </a>
-          ))}
-        </div>
-        <div className="log" data-reveal style={stagger(2)}>
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="title">Learning log · {log.title}</p>
-            <span className="mono num">{log.date}</span>
-          </div>
-          <ul>{log.items.map((i) => <li key={i}>{i}</li>)}</ul>
-        </div>
+    <Row id="notes" chapter>
+      <Chapter n="05" label="Notes" />
+      <h2 className={cx(h2(), reveal)} data-reveal>What I am learning, in public</h2>
+      <div className={cx('flex flex-col', reveal)} data-reveal style={stagger(1)}>
+        {posts.map((p) => (
+          <a key={p.title} href={p.href} className="group/post grid grid-cols-1 items-baseline gap-1 border-t border-line py-4 last:border-b md:grid-cols-[96px_1fr_auto] md:gap-4">
+            <span className={cx(mono, 'tabular-nums')}>{p.date}</span>
+            <span className="text-text transition-colors duration-150 ease-soft group-hover/post:text-accent-text">{p.title}</span>
+            <span className={chip}>{p.tag}</span>
+          </a>
+        ))}
       </div>
-    </section>
+      <div className={cx('flex flex-col gap-3 p-5', panel, reveal)} data-reveal style={stagger(2)}>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className={title}>Learning log · {log.title}</p>
+          <span className={cx(mono, 'tabular-nums')}>{log.date}</span>
+        </div>
+        <ul className="m-0 grid list-none gap-2 p-0">
+          {log.items.map((i) => (
+            <li key={i} className="relative pl-4 text-sm leading-[22px] text-text-2 before:absolute before:top-2.5 before:left-0 before:h-px before:w-1.5 before:bg-muted">{i}</li>
+          ))}
+        </ul>
+      </div>
+    </Row>
   )
 }
 
 /* 06 — Questions */
 export function Faq() {
   return (
-    <section id="faq" data-chapter="faq" className="row">
-      <div className="col">
-        <Chapter n="06" label="Questions" />
-        <h2 className="h2" data-reveal>Questions people ask</h2>
-        <div className="faq" data-reveal style={stagger(1)}>
-          {faq.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>{f.q}<Plus /></summary>
-              <p className="ans">{f.a}</p>
-            </details>
-          ))}
-        </div>
+    <Row id="faq" chapter>
+      <Chapter n="06" label="Questions" />
+      <h2 className={cx(h2(), reveal)} data-reveal>Questions people ask</h2>
+      <div className={cx('flex flex-col', reveal)} data-reveal style={stagger(1)}>
+        {faq.map((f, i) => (
+          <details key={f.q} open={i === 0} className="group/d border-t border-line last:border-b">
+            <summary className="group/s flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] text-[15.5px] font-medium text-text [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Plus className="flex-none text-muted transition-[rotate,color] duration-200 ease-soft group-hover/s:text-text group-open/d:rotate-45 group-open/d:text-accent-text" />
+            </summary>
+            <p className="m-0 max-w-xl animate-[fade_300ms_var(--ease)_both] pb-5 text-[15px] leading-6 text-text-2">{f.a}</p>
+          </details>
+        ))}
       </div>
-    </section>
+    </Row>
   )
 }
 
 /* 07 — Say hello */
 export function Contact() {
   return (
-    <section id="contact" data-chapter="contact" className="row">
-      <div className="col" style={{ paddingBlock: 80 }}>
-        <Chapter n="07" label="Say hello" />
-        <h2 className="h2" data-reveal style={{ fontSize: 'clamp(34px, 5.4vw, 48px)' }}>If this sounds like someone you would like on your team, say hello</h2>
-        <p className="lead" data-reveal style={stagger(1)}>Tell me what you are building and where you could use a hand. I read every message.</p>
-        <div className="flex flex-wrap items-center gap-3" data-reveal style={stagger(2)}>
-          <a className="btn btn-primary" href={`mailto:${person.email}`}>Send an email<ArrowUpRight className="nudge-up" /></a>
-          <CopyEmail />
-          <a className="link-u t2" href={person.booking} style={{ marginLeft: 8 }}>Book a call</a>
-        </div>
+    <Row id="contact" chapter variant="cta">
+      <Chapter n="07" label="Say hello" />
+      <h2 className={cx(h2('text-[clamp(34px,5.4vw,48px)]'), reveal)} data-reveal>If this sounds like someone you would like on your team, say hello</h2>
+      <p className={cx(lead, reveal)} data-reveal style={stagger(1)}>Tell me what you are building and where you could use a hand. I read every message.</p>
+      <div className={cx('flex flex-wrap items-center gap-3', reveal)} data-reveal style={stagger(2)}>
+        <a className={btn('primary')} href={`mailto:${person.email}`}>Send an email<ArrowUpRight className={nudgeUp} /></a>
+        <CopyEmail />
+        <a className={cx(linkU, 'ml-2 text-text-2 hover:text-text')} href={person.booking}>Book a call</a>
       </div>
-    </section>
+    </Row>
   )
 }
