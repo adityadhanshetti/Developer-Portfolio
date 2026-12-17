@@ -1,17 +1,11 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { readTheme, subscribe } from './theme'
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n))
 
-/** Theme: dark by default, remembers the choice. The inline script in index.html sets it before first paint. */
+/** Current theme. Dark by default; the inline script in index.html sets it before first paint. */
 export function useTheme() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
-  const toggle = useCallback(() => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    try { localStorage.setItem('theme', next) } catch { /* private mode */ }
-    setTheme(next)
-  }, [theme])
-  return [theme, toggle]
+  return useSyncExternalStore(subscribe, readTheme, () => 'dark')
 }
 
 function formatTime(tz) {

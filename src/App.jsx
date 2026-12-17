@@ -1,10 +1,9 @@
 import { Dock, Progress, Rail, TopBar } from './components/chrome'
 import Footer from './components/Footer'
 import { Contact, Craft, Faq, Hero, Notes, Story, Work } from './components/sections'
-import { useActiveChapter, useReveal, useScrollProgress, useTheme } from './hooks'
+import { useActiveChapter, useReveal, useScrollProgress } from './hooks'
 
 export default function App() {
-  const [theme, toggleTheme] = useTheme()
   const active = useActiveChapter()
   useReveal()
   useScrollProgress()
@@ -24,7 +23,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <Dock active={active} theme={theme} onToggle={toggleTheme} />
+      <Dock active={active} />
     </>
   )
 }

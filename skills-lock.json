@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "microinteraction-polish": {
+      "commit": "eda6844bc0d6ed1ea3de9c094c7bfe3973492881",
+      "computedHash": "77d0849061e82cca979a6ca4ac681e311d7c597f16616468c40c0573b1adf20d",
+      "skillPath": "plugins/microkit/skills/microinteraction-polish/SKILL.md",
+      "source": "henriquegpb/microkit",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

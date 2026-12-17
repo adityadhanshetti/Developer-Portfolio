@@ -4,7 +4,7 @@ import { cx, linkU } from '../ui'
 import { LiveTime } from './chrome'
 
 const VIDEO = '/videos/footer-video.mp4'
-const footerMono = 'm-0 font-mono text-xs leading-4 text-[#aaa398]'
+const footerMono = 'm-0 font-mono text-xs leading-4 text-[#a1a1aa]'
 
 /** Full-bleed loop. Nothing downloads until the footer is near the viewport, and it pauses when scrolled away. */
 export default function Footer() {
@@ -37,7 +37,7 @@ export default function Footer() {
     <footer
       id="footer"
       data-chapter="footer"
-      className="relative isolate flex min-h-[min(100svh,860px)] flex-col justify-between overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#3b2316_0%,#1a1310_55%,#0f0d0b_100%)] px-5 pt-10 pb-24 text-[#efe9de] after:absolute after:inset-0 after:-z-[1] after:bg-[linear-gradient(to_bottom,rgb(15_13_11/0.7),transparent_28%,transparent_52%,rgb(15_13_11/0.75))] md:px-12"
+      className="relative isolate flex min-h-[min(100svh,860px)] flex-col justify-between overflow-hidden bg-[radial-gradient(120%_80%_at_50%_100%,#26262b_0%,#111113_55%,#09090b_100%)] px-5 pt-10 pb-24 text-[#fafafa] after:absolute after:inset-0 after:-z-[1] after:bg-[linear-gradient(to_bottom,rgb(9_9_11/0.7),transparent_28%,transparent_52%,rgb(9_9_11/0.75))] md:px-12"
     >
       <video
         ref={ref}
@@ -52,17 +52,17 @@ export default function Footer() {
         </div>
         <div>
           <p className={cx(footerMono, 'md:text-right')}>Website made using</p>
-          <ul className="mt-2 mb-0 grid list-none gap-1 p-0 text-sm text-[#ffb48a] md:text-right">
+          <ul className="mt-2 mb-0 grid list-none gap-1 p-0 text-sm text-[#d4d4d8] md:text-right">
             {footerCredits.map((c) => <li key={c}>{c}</li>)}
           </ul>
         </div>
       </div>
       <div className="flex flex-col items-center gap-4">
-        <p className="m-0 whitespace-nowrap text-center font-serif text-[clamp(60px,13.5vw,200px)] leading-[0.92] tracking-[-0.04em] text-[#ffb48a]">{person.name}</p>
+        <p className="m-0 whitespace-nowrap text-center font-serif text-[clamp(60px,13.5vw,200px)] leading-[0.92] tracking-[-0.04em] text-[#fafafa]">{person.name}</p>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm" aria-label="Elsewhere">
-          <a className={cx(linkU, 'text-[#efe9de] hover:text-[#ffb48a]')} href={`mailto:${person.email}`}>Email</a>
+          <a className={cx(linkU, 'text-[#fafafa] hover:text-[#a1a1aa]')} href={`mailto:${person.email}`}>Email</a>
           {person.links.map((l) => (
-            <a key={l.label} className={cx(linkU, 'text-[#efe9de] hover:text-[#ffb48a]')} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+            <a key={l.label} className={cx(linkU, 'text-[#fafafa] hover:text-[#a1a1aa]')} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
           ))}
         </nav>
       </div>

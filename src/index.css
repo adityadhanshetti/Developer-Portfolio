@@ -11,41 +11,48 @@
 @custom-variant lit (&.on);           /* story path step reached */
 
 /* ───────────── Design tokens ─────────────
-   Warm ink ramp (late-night desk) plus one accent (lamp light). */
+   Neutral zinc ramp plus a single blue accent. Colour is reserved for the one thing that matters on screen. */
 :root {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
 :root[data-theme="dark"] {
-  --bg: #161513;
-  --deep: #12110f;
-  --card: #1c1a18;
-  --raised: #262421;
-  --line: rgb(239 233 222 / 0.08);
-  --line-strong: rgb(239 233 222 / 0.16);
-  --hatch: rgb(239 233 222 / 0.05);
-  --text: #efe9de;
-  --text-2: #aaa398;
-  --muted: #8a847a;
-  --accent: #ffb48a;
-  --accent-text: #ffb48a;
-  --on-accent: #1a120c;
+  --bg: #0a0a0b;
+  --deep: #09090b;
+  --card: #111113;
+  --raised: #1a1a1d;
+  --line: rgb(250 250 250 / 0.08);
+  --line-strong: rgb(250 250 250 / 0.14);
+  --hatch: rgb(250 250 250 / 0.045);
+  --text: #fafafa;
+  --text-2: #a1a1aa;
+  --muted: #71717a;
+  --accent: #6e9bff;
+  --accent-text: #8fb2ff;
+  --on-accent: #0a1228;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f4ee;
-  --deep: #f1ede5;
-  --card: #fdfbf7;
-  --raised: #efe9df;
-  --line: rgb(31 27 22 / 0.09);
-  --line-strong: rgb(31 27 22 / 0.18);
-  --hatch: rgb(31 27 22 / 0.05);
-  --text: #1f1b16;
-  --text-2: #5e554a;
-  --muted: #7b7266;
-  --accent: #c2501b;
-  --accent-text: #a93f12;
+  --bg: #fafafa;
+  --deep: #f4f4f5;
+  --card: #ffffff;
+  --raised: #f4f4f5;
+  --line: rgb(9 9 11 / 0.08);
+  --line-strong: rgb(9 9 11 / 0.14);
+  --hatch: rgb(9 9 11 / 0.05);
+  --text: #09090b;
+  --text-2: #52525b;
+  --muted: #71717a;
+  --accent: #2563eb;
+  --accent-text: #1d4ed8;
   --on-accent: #ffffff;
+}
+
+/* Theme switch: the browser's cross-fade is turned off so the clip-path reveal in theme.js is the only motion. */
+:root[data-theme-switch]::view-transition-old(root),
+:root[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Tailwind theme: fonts, easing, and the colors above as utilities (bg-card, text-muted, border-line …) */

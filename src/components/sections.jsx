@@ -5,6 +5,7 @@ import { LEVEL, btn, chip, cx, display, eyebrow, h2, lead, linkU, mono, nudgeDow
 import { CopyEmail, LiveTime } from './chrome'
 import { ArrowDown, ArrowUpRight, Plus } from './Icons'
 import Row from './Row'
+import { ThemeSwitchTrio } from './ThemeSwitch'
 
 const Chapter = ({ n, label }) => (
   <p className={eyebrow}>
@@ -296,6 +297,10 @@ export function Contact() {
         <a className={btn('primary')} href={`mailto:${person.email}`}>Send an email<ArrowUpRight className={nudgeUp} /></a>
         <CopyEmail />
         <a className={cx(linkU, 'ml-2 text-text-2 hover:text-text')} href={person.booking}>Book a call</a>
+      </div>
+      <div className={cx('mt-4 flex flex-col gap-3 border-t border-line pt-6', reveal)} data-reveal style={stagger(3)}>
+        <p className={mono}>Pick how the theme switches</p>
+        <ThemeSwitchTrio />
       </div>
     </Row>
   )
