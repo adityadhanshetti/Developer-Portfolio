@@ -34,12 +34,8 @@ export const linkU =
   'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size,color] duration-200 ease-soft hover:bg-[length:100%_1px]'
 export const chip =
   'inline-flex h-6 items-center gap-1.5 rounded-md border border-line px-2 font-mono text-xs leading-none text-text-2'
-export const dot =
-  'relative size-2 flex-none rounded-full bg-accent after:absolute after:-inset-1 after:rounded-full after:border after:border-accent after:opacity-0 after:animate-[ping-soft_2.4s_var(--ease)_infinite]'
 export const status =
   'inline-flex h-7 items-center gap-2.5 rounded-full border border-line-strong bg-card px-3 text-[13px] text-text-2'
-export const avatar =
-  'grid place-items-center border border-line-strong bg-raised font-mono leading-none text-text'
 
 /* Surfaces */
 export const panel = 'overflow-hidden rounded-[14px] border border-line-strong bg-card'

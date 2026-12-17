@@ -13,9 +13,10 @@ export const person = {
   listening: 'Hard to mind songs',
   booking: 'https://cal.com/',
   links: [
-    { label: 'GitHub', href: 'https://github.com/adityadhanshetti' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/' },
-    { label: 'X', href: 'https://x.com/' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/' },
+    { label: 'GitHub', icon: 'github', href: 'https://github.com/adityadhanshetti' },
+    { label: 'X', icon: 'x', href: 'https://x.com/' },
   ],
 }
 
@@ -53,11 +54,11 @@ export const origin = {
 }
 
 export const path = [
-  { year: '2020', title: 'Wrote my first line of real code', place: 'University', text: 'Started a computer science degree and built a site for the campus robotics club.' },
-  { year: '2022', title: 'First freelance clients', place: 'Self-employed', text: 'Designed and shipped marketing sites for three local businesses, from logo to launch.' },
-  { year: '2024', title: 'First engineering team', place: 'Company Two', text: 'Joined as an intern and shipped a real-time notifications feature end to end.' },
-  { year: '2025', title: 'Frontend engineer', place: 'Company One', text: 'Own the design-system components and dashboards that thousands of people use daily.' },
-  { year: '2026', title: 'Building in the open', place: 'Now', text: 'Maintaining an open-source component library and writing about what I learn along the way.' },
+  { year: '2020', icon: 'terminal', title: 'Wrote my first line of real code', place: 'University', text: 'Started a computer science degree and built a site for the campus robotics club.' },
+  { year: '2022', icon: 'briefcase', title: 'First freelance clients', place: 'Self-employed', text: 'Designed and shipped marketing sites for three local businesses, from logo to launch.' },
+  { year: '2024', icon: 'users', title: 'First engineering team', place: 'Company Two', text: 'Joined as an intern and shipped a real-time notifications feature end to end.' },
+  { year: '2025', icon: 'layers', title: 'Frontend engineer', place: 'Company One', text: 'Own the design-system components and dashboards that thousands of people use daily.' },
+  { year: '2026', icon: 'branch', title: 'Building in the open', place: 'Now', text: 'Maintaining an open-source component library and writing about what I learn along the way.' },
 ]
 
 export const projects = [
