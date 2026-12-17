@@ -1,9 +1,10 @@
 import { useRef } from 'react'
 import { activity, faq, log, origin, path, person, posts, projects, stack } from '../content'
-import { usePathProgress } from '../hooks'
+import { usePalette, usePathProgress, useTheme } from '../hooks'
 import { LEVEL, btn, chip, cx, display, eyebrow, h2, lead, linkU, mono, nudgeDown, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import { CopyEmail, LiveTime } from './chrome'
 import { ArrowDown, ArrowUpRight, Briefcase, GitBranch, Layers, Plus, Terminal, Users } from './Icons'
+import Prism from './reactbits/Prism'
 import Row from './Row'
 import { ThemeSwitchTrio } from './ThemeSwitch'
 
@@ -19,6 +20,43 @@ const Chapter = ({ n, label }) => (
 const stagger = (i) => ({ '--d': Math.min(i, 6) })
 const step = (i) => ({ '--i': i })
 
+/* A slow prism of light behind the hero. It takes its colours from the chosen palette, so picking a new
+   palette recolours it live, and it switches to ink-on-paper rendering in the light theme. */
+const PRISM_COLORS = {
+  forest: ['#3ddc97', '#22d3ee', '#a7f3d0'],
+  slate: ['#6e9bff', '#8b5cf6', '#38bdf8'],
+  ember: ['#ffb48a', '#f97316', '#fde68a'],
+  rose: ['#fb7185', '#f472b6', '#fdba74'],
+  mono: ['#ffffff', '#9ca3af', '#e5e5e5'],
+}
+
+function HeroPrism() {
+  const palette = usePalette()
+  const light = useTheme() === 'light'
+  return (
+    <div
+      className={cx(
+        'pointer-events-none absolute inset-0 z-0 [mask-image:linear-gradient(to_bottom,#000_35%,transparent_92%)]',
+        light ? 'opacity-45' : 'opacity-30',
+      )}
+      aria-hidden="true"
+    >
+      <Prism
+        colors={PRISM_COLORS[palette]}
+        lightMode={light}
+        animationType="rotate"
+        timeScale={0.25}
+        glow={1}
+        scale={3.4}
+        offset={{ x: 0, y: -60 }}
+        saturation={1.2}
+        hoverStrength={1.2}
+        resolution={0.4}
+      />
+    </div>
+  )
+}
+
 /* 01 — Hello */
 export function Hero() {
   const cell = 'flex min-w-0 flex-col gap-2 border-line px-5 py-4 max-md:border-t max-md:first:border-t-0 md:border-l md:first:border-l-0'
@@ -29,12 +67,7 @@ export function Hero() {
       chapter
       variant="hero"
       className="overflow-hidden"
-      lead={
-        <div
-          className="pointer-events-none absolute -top-[220px] left-1/2 z-0 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_16%,transparent),transparent)]"
-          aria-hidden="true"
-        />
-      }
+      lead={<HeroPrism />}
     >
       <div className={rise} style={step(0)}><Chapter n="01" label="Hello" /></div>
       <h1 className={cx(display, rise)} style={step(1)}>I design and build web products, start to finish</h1>

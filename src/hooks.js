@@ -1,7 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { readTheme, subscribe } from './theme'
+import { readPalette, readTheme, subscribe } from './theme'
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n))
+
+/** Current named palette (forest, slate, ember, rose, mono). */
+export function usePalette() {
+  return useSyncExternalStore(subscribe, readPalette, () => 'forest')
+}
 
 /** Current theme. Dark by default; the inline script in index.html sets it before first paint. */
 export function useTheme() {

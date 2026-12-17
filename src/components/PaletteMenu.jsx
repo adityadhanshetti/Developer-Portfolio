@@ -50,7 +50,11 @@ export default function PaletteMenu({ className }) {
   const choose = (id) => {
     if (id !== palette) {
       if (typeof document.startViewTransition === 'function' && !reducedMotion()) {
-        document.startViewTransition(() => flushSync(() => applyPalette(id)))
+        const t = document.startViewTransition(() => flushSync(() => applyPalette(id)))
+        // A transition skipped by a quicker second pick is normal, not an error.
+        t.ready.catch(() => {})
+        t.finished.catch(() => {})
+        t.updateCallbackDone.catch(() => {})
       } else {
         applyPalette(id)
       }
