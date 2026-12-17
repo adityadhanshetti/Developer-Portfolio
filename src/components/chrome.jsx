@@ -5,6 +5,7 @@ import { btn, cx, status } from '../ui'
 import ContactMenu from './ContactMenu'
 import { Check, Copy } from './Icons'
 import Row from './Row'
+import PaletteMenu from './PaletteMenu'
 import { MatchToggle } from './ThemeSwitch'
 
 export function Progress() {
@@ -146,6 +147,7 @@ export function Dock({ active }) {
         )
       })}
       <span className="mx-1 h-5 w-px bg-line-strong" aria-hidden="true" />
+      <PaletteMenu className={cx(dockItem, 'group/pal w-9 justify-center')} />
       <MatchToggle className={cx(dockItem, 'w-9 justify-center text-muted')} />
     </nav>
   )

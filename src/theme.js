@@ -15,7 +15,7 @@ export function subscribe(listener) {
   listeners.add(listener)
   // Anything else on the page can change the theme too, so the root is watched, not trusted.
   const observer = new MutationObserver(listener)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] })
   return () => {
     listeners.delete(listener)
     observer.disconnect()
@@ -28,6 +28,26 @@ export function applyTheme(theme) {
   root.style.colorScheme = theme
   try { localStorage.setItem('theme', theme) } catch { /* private mode */ }
   // Notified synchronously, so flushSync paints the new icons into the view transition's new snapshot.
+  for (const l of listeners) l()
+}
+
+/* Named palettes. Each one redefines the colour tokens in index.css (forest is the default). */
+export const PALETTES = [
+  { id: 'forest', label: 'Forest' },
+  { id: 'slate', label: 'Slate' },
+  { id: 'ember', label: 'Ember' },
+  { id: 'rose', label: 'Rose' },
+  { id: 'mono', label: 'Mono' },
+]
+
+export function readPalette() {
+  const p = document.documentElement.dataset.palette
+  return PALETTES.some((x) => x.id === p) ? p : 'forest'
+}
+
+export function applyPalette(id) {
+  document.documentElement.dataset.palette = id
+  try { localStorage.setItem('palette', id) } catch { /* private mode */ }
   for (const l of listeners) l()
 }
 
