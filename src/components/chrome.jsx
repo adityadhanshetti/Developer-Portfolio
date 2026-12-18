@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { chapters, dock, dockFor, person } from '../content'
+import { dock, dockFor, person } from '../content'
 import { useClock } from '../hooks'
 import { btn, cx, status } from '../ui'
 import ContactMenu from './ContactMenu'
@@ -41,35 +41,6 @@ export function TopBar() {
       <span className={status}>{person.status}</span>
       <ContactMenu className={cx(btn('secondary', 'sm'), 'cursor-pointer')} />
     </Row>
-  )
-}
-
-/** Chapter rail in the left gutter: tells you where you are in the story. */
-export function Rail({ active }) {
-  return (
-    <nav
-      className={cx(
-        'fixed top-1/2 left-[max(24px,calc((100vw-760px)/2-184px))] z-30 hidden -translate-y-1/2 flex-col gap-0.5 transition-opacity duration-200 ease-soft min-[1200px]:flex',
-        active === 'footer' && 'pointer-events-none opacity-0',
-      )}
-      aria-label="Chapters"
-    >
-      {chapters.map((c) => {
-        const on = active === c.id
-        return (
-          <a
-            key={c.id}
-            href={`#${c.id}`}
-            aria-current={on ? 'true' : undefined}
-            className={cx('flex h-7 items-center gap-2.5 font-mono text-xs leading-none transition-colors duration-150 ease-soft hover:text-text', on ? 'text-text' : 'text-muted')}
-          >
-            <i className={cx('h-px transition-[width,background-color] duration-200 ease-soft', on ? 'w-6 bg-accent' : 'w-3 bg-line-strong')} />
-            <span className="tabular-nums">{c.n}</span>
-            <span>{c.label}</span>
-          </a>
-        )
-      })}
-    </nav>
   )
 }
 
