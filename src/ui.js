@@ -11,7 +11,7 @@ export const nudgeUp = 'transition-[translate] duration-200 ease-soft group-hove
 /* Type */
 export const mono = 'font-mono text-xs leading-4 text-muted'
 export const eyebrow = 'flex items-center gap-2.5 font-mono text-xs leading-4 text-muted'
-export const display = 'm-0 font-serif text-[clamp(42px,7.4vw,68px)] font-normal leading-[1.03] tracking-[-0.03em] text-balance'
+export const display = 'm-0 font-serif text-[clamp(42px,6.4vw,58px)] font-normal leading-[1.03] tracking-[-0.03em] text-balance'
 export const h2 = (size = 'text-[clamp(30px,4.6vw,40px)]') =>
   cx('m-0 font-serif font-normal leading-[1.1] tracking-[-0.02em] text-balance', size)
 export const lead = 'm-0 max-w-xl text-[17px] leading-7 text-text-2'

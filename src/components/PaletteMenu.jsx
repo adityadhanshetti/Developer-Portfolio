@@ -13,7 +13,7 @@ const SWATCH = {
   slate: ['#6e9bff', '#2563eb'],
   ember: ['#ffb48a', '#c2501b'],
   rose: ['#fb7185', '#be123c'],
-  mono: ['#fafafa', '#171717'],
+  mono: ['#ffffff', '#000000'],
 }
 
 export default function PaletteMenu({ className }) {

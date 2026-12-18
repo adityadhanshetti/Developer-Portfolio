@@ -37,7 +37,7 @@ export const PALETTES = [
   { id: 'slate', label: 'Slate' },
   { id: 'ember', label: 'Ember' },
   { id: 'rose', label: 'Rose' },
-  { id: 'mono', label: 'Mono' },
+  { id: 'mono', label: 'B&W' },
 ]
 
 export function readPalette() {
@@ -83,4 +83,28 @@ export function circleFrom(element) {
   const y = r.top + r.height / 2
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
   return [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+}
+
+/* Keeps the tab icon and the browser's chrome colour in step with the page. The icon is redrawn from the live
+   --bg and --accent values, so every theme and palette gets a matching one with no extra files. */
+function syncBrand() {
+  const css = getComputedStyle(document.documentElement)
+  const bg = css.getPropertyValue('--bg').trim() || '#0c0f0e'
+  const accent = css.getPropertyValue('--accent').trim() || '#3ddc97'
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><circle cx="16" cy="16" r="5" fill="${accent}"/></svg>`
+  const href = `data:image/svg+xml,${encodeURIComponent(svg)}`
+  // Browsers cache the icon by element, so a fresh link element makes the change show up straight away.
+  const old = document.querySelector('link[rel="icon"]')
+  const next = document.createElement('link')
+  next.rel = 'icon'
+  next.type = 'image/svg+xml'
+  next.href = href
+  if (old) old.replaceWith(next)
+  else document.head.append(next)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
+}
+
+export function initBrand() {
+  syncBrand()
+  new MutationObserver(syncBrand).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] })
 }

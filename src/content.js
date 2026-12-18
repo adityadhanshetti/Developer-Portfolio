@@ -1,10 +1,10 @@
-// Everything you read on the page lives here. Replace the placeholders with your own story.
-// Items marked (placeholder) are sample content so the layout reads like the real thing.
+// Everything you read on the page lives here, filled in from the resume.
+// Contact links for LinkedIn and Instagram, and the booking link, are placeholders until you add the real URLs.
 
 export const person = {
-  name: 'D Aditya',
+  name: 'Aditya Dhanshetti',
   initials: 'AD',
-  role: 'Backend, Fullstack, Ai Engineer',
+  role: 'Backend and AI engineer',
   location: 'Solapur, Maharashtra, India',
   timezone: 'Asia/Kolkata',
   tzLabel: 'IST',
@@ -12,20 +12,20 @@ export const person = {
   status: 'Open to work',
   listening: 'Hard to mind songs',
   booking: 'https://cal.com/',
+  githubUser: 'adityadhanshetti',
   links: [
-    { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/aditya-dhanshetti' },
     { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/adityadhanshetti' },
-    { label: 'X', icon: 'x', href: 'https://x.com/' },
   ],
 }
 
 export const chapters = [
   { id: 'top', n: '01', label: 'Hello' },
   { id: 'story', n: '02', label: 'Origin' },
-  { id: 'work', n: '03', label: 'Work' },
-  { id: 'craft', n: '04', label: 'Craft' },
-  { id: 'notes', n: '05', label: 'Notes' },
+  { id: 'experience', n: '03', label: 'Experience' },
+  { id: 'work', n: '04', label: 'Projects' },
+  { id: 'craft', n: '05', label: 'Craft' },
   { id: 'faq', n: '06', label: 'Questions' },
   { id: 'contact', n: '07', label: 'Say hello' },
 ]
@@ -33,71 +33,123 @@ export const chapters = [
 export const dock = [
   { id: 'top', label: 'Home' },
   { id: 'story', label: 'Story' },
-  { id: 'work', label: 'Work' },
-  { id: 'notes', label: 'Notes' },
+  { id: 'experience', label: 'Career' },
+  { id: 'work', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ]
 // Which dock item lights up for each chapter
-export const dockFor = { top: 'top', story: 'story', work: 'work', craft: 'work', notes: 'notes', faq: 'notes', contact: 'contact', footer: 'contact' }
+export const dockFor = { top: 'top', story: 'story', experience: 'experience', work: 'work', craft: 'work', faq: 'contact', contact: 'contact', footer: 'contact' }
 
 export const origin = {
-  title: 'It started with fixing small things on websites I used every day',
+  title: 'I design the system first, then build it one piece at a time',
   body: [
-    'I began writing code to patch the little annoyances: a clumsy form, a menu that jumped, a page that took forever to load. Fixing them turned into building them, and building them turned into caring about how they feel to use.',
-    'Today I work where design and engineering meet. I sketch and prototype in Figma, ship in React and TypeScript, and spend the time in between on the details people only notice when they are missing.',
+    'Curiosity about how technology works is what pulled me into engineering, and it still sets the pace. I am a computer science student at MIT Vishwaprayag University in Solapur, and I work as an engineer alongside the degree. Whatever the problem, I start the same way: write down the goal, map the parts, then build and check each one.',
+    'It is how I approach security. At Sentinel Layer I lead a session security platform, from the monitoring API to the AWS architecture. It is also how I approach generative AI, where retrieval, agents and guardrails are planned as a single system before anything ships.',
   ],
   principles: [
-    { t: 'Listen first', d: 'Most of the work is understanding the person on the other side of the screen.' },
-    { t: 'Prototype early', d: 'A rough working version answers questions that a long document never will.' },
-    { t: 'Ship small', d: 'Small releases keep quality high and let real use decide what comes next.' },
+    { t: 'Define the problem', d: 'Write down the goal and the constraints first, like a sub-150ms p99 target, before choosing any tools.' },
+    { t: 'Design the system', d: 'Map the components, the data flow and the failure modes, with authentication and access control in the first draft.' },
+    { t: 'Build in steps and verify', d: 'Ship in small pieces and check each one, from unit tests to an end-to-end smoke test.' },
   ],
 }
 
 export const path = [
-  { year: '2020', icon: 'terminal', title: 'Wrote my first line of real code', place: 'University', text: 'Started a computer science degree and built a site for the campus robotics club.' },
-  { year: '2022', icon: 'briefcase', title: 'First freelance clients', place: 'Self-employed', text: 'Designed and shipped marketing sites for three local businesses, from logo to launch.' },
-  { year: '2024', icon: 'users', title: 'First engineering team', place: 'Company Two', text: 'Joined as an intern and shipped a real-time notifications feature end to end.' },
-  { year: '2025', icon: 'layers', title: 'Frontend engineer', place: 'Company One', text: 'Own the design-system components and dashboards that thousands of people use daily.' },
-  { year: '2026', icon: 'branch', title: 'Building in the open', place: 'Now', text: 'Maintaining an open-source component library and writing about what I learn along the way.' },
+  { year: '2023', icon: 'terminal', title: 'Started a B.Tech in Computer Science', place: 'MIT Vishwaprayag University, Solapur', text: 'The start of the degree I am still working on.' },
+  { year: '2024', icon: 'briefcase', title: 'Web and AI developer intern', place: 'E-arth Solutions', text: 'Built an admission portal and contributed to tuberculosis detection using DICOM datasets and COVID-19 medical data analysis.' },
+  { year: 'Apr 2026', icon: 'shield', title: 'Technical Lead', place: 'Sentinel Layer', text: 'Took the lead on a post-login session security platform, from the monitoring API to the AWS architecture.' },
+  { year: 'Jul 2026', icon: 'users', title: 'Software development engineer intern', place: 'AppOrbits', text: 'Started architecting a B2B services marketplace alongside the lead role.' },
+  { year: 'Now', icon: 'branch', title: 'Going deeper into agentic AI', place: 'Ongoing', text: 'Working with LangGraph, multi-agent systems, evaluation and guardrails, so AI features can be trusted in production.' },
+]
+
+export const experience = [
+  {
+    company: 'Sentinel Layer Pvt Ltd',
+    role: 'Technical Lead',
+    period: 'Apr 2026 – Present',
+    meta: 'Post-login session security platform · Remote',
+    stats: ['sub-150ms p99 target', '50+ security signals'],
+    points: [
+      'Architected a real-time session monitoring API with a math-first anomaly detection engine, targeting sub-150ms p99 latency.',
+      'Led the infrastructure redesign to a production AWS architecture.',
+      'Built a browser security SDK that collects 50+ security signals with minimal integration.',
+    ],
+  },
+  {
+    company: 'AppOrbits',
+    role: 'Software development engineer intern',
+    period: 'Jul 2026 – Present',
+    meta: 'B2B services marketplace · Remote',
+    stats: ['70+ services'],
+    points: [
+      'Architected a production-ready marketplace supporting 70+ services with Next.js 16, Fastify and MongoDB.',
+      'Built role-based access control, automated email invitations, and a full-lifecycle lead and quotation system with TypeScript, Express, Prisma and PostgreSQL.',
+    ],
+  },
+  {
+    company: 'E-arth Solutions Pvt Ltd',
+    role: 'Web and AI developer intern',
+    period: 'Jul 2024 – Sep 2024',
+    meta: 'Admission portal and medical imaging · Remote',
+    stats: [],
+    points: [
+      'Developed an admission portal system.',
+      'Contributed to tuberculosis detection using DICOM datasets, and analysed COVID-19 medical data.',
+    ],
+  },
 ]
 
 export const projects = [
-  { id: 'great-ui', title: 'Great UI', text: 'An open-source React component library with motion built in, accessible and themeable.', tags: ['React', 'TypeScript', 'Motion'], href: '#' },
-  { id: 'ping', title: 'Ping', text: 'Real-time chat with presence, threads and file sharing for small teams.', tags: ['Next.js', 'WebSockets'], href: '#' },
-  { id: 'dropx', title: 'DropX', text: 'Cloud storage with drag-and-drop uploads, progress and shareable links.', tags: ['Node.js', 'S3'], href: '#' },
-]
+    {
+        id: "nosave",
+        title: "NOSave",
+        text: "A private, local-first assistant that answers questions about your documents without sending them anywhere.",
+        points: [
+            "Hybrid retrieval that combines vector embeddings with BM25 on SQLite FTS5, with streamed answers and source citations.",
+            "Model routing with automatic fallback between Colibri and Ollama, plus PII detection and prompt-injection protection.",
+        ],
+        tags: ["Python", "FastAPI", "React", "SQLite", "Ollama"],
+        href: "https://github.com/adityadhanshetti/NoSave",
+    },
+    {
+        id: "campusconnect",
+        title: "CampusConnect",
+        text: "A collaboration platform that matches students by skill and gives teams private workspaces.",
+        points: [
+            "21 frontend pages, real-time chat over STOMP and WebSocket, and a feedback-driven reputation system.",
+            "Checked with 18 backend tests, 12 frontend tests and a 92-check API smoke test.",
+        ],
+        tags: ["React", "Tailwind CSS", "Spring Boot", "MongoDB", "Clerk"],
+        href: "https://github.com/adityadhanshetti/CampusConnect",
+    },
+    {
+        id: "promptverse",
+        title: "Prompt Verse",
+        text: "A community for discovering, improving and managing prompts, with the LLM built in.",
+        points: [
+            "Dynamic variable editors, prompt versioning and LLM-assisted optimisation.",
+            "Social features so good prompts get shared and reused.",
+        ],
+        tags: ["MERN", "Ollama", "Clerk", "TanStack Query"],
+        href: "https://github.com/adityadhanshetti/Prompt-Verse",
+    },
+];
 
 export const stack = [
-  { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
-  { group: 'Backend', items: ['Node.js', 'PostgreSQL', 'Prisma', 'REST'] },
-  { group: 'Design', items: ['Figma', 'Framer', 'Rive', 'After Effects'] },
-  { group: 'Workflow', items: ['Git', 'Linux', 'Docker', 'CI/CD'] },
+  { group: 'Languages', items: ['Java', 'Python', 'C', 'C++', 'JavaScript', 'TypeScript'] },
+  { group: 'Backend', items: ['Spring', 'Node.js', 'Express.js', 'Fastify', 'FastAPI', 'Flask'] },
+  { group: 'Web', items: ['React', 'Next.js', 'Tailwind CSS'] },
+  { group: 'GenAI and agents', items: ['Agentic AI', 'Multi-agent systems', 'LangGraph', 'LangChain', 'RAG', 'RAGAS', 'LLM evaluation', 'AI guardrails', 'Ollama', 'Hugging Face', 'Fine-tuning', 'Prompt engineering'] },
+  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQLite', 'Redis', 'Vector databases'] },
+  { group: 'Cloud and tools', items: ['AWS', 'Docker', 'Git and GitHub', 'Railway', 'Vercel', 'Postman'] },
 ]
-
-export const activity = { total: '1,530', note: 'contributions in the last year (placeholder data)' }
-
-export const posts = [
-  { date: 'Dec 15, 2026', title: 'Networking fundamentals: the OSI and TCP/IP models', tag: 'Networking', href: '#' },
-  { date: 'Oct 23, 2026', title: 'Linux 101: permissions, processes and production services', tag: 'Linux', href: '#' },
-  { date: 'Sep 02, 2026', title: 'Scroll-driven animation without the jank', tag: 'Frontend', href: '#' },
-]
-
-export const log = {
-  title: 'Log #075',
-  date: 'Oct 23, 2026',
-  items: [
-    'Studied process lifecycles and the difference between SIGTERM and SIGKILL',
-    'Set up systemd services and read logs with journalctl',
-    'Deployed a small stack with Caddy, PM2 and GitHub Actions',
-  ],
-}
 
 export const faq = [
-  { q: 'Are you available for new work?', a: 'Yes. I take on a small number of projects each quarter. Send a short note with your goals and timeline and I will reply within a day.' },
-  { q: 'How do you work with a team?', a: 'Async first, with short check-ins. I share progress early through Figma and preview links so feedback lands while it is still cheap to change.' },
-  { q: 'Do you design and build?', a: 'Both. I move from sketches to Figma to production code, which keeps what ships close to what was designed.' },
-  { q: 'Which tools do you use most?', a: 'React, TypeScript and Tailwind on the frontend, Node and PostgreSQL behind it, and Figma for everything visual.' },
-  { q: 'Can we work across time zones?', a: 'Yes. I am based in India and comfortable overlapping with Europe and the US mornings.' },
+  { q: 'How do you approach a new problem?', a: 'The same way each time. I define the goal and the constraints, design the system on paper, break it into steps, build and test one step at a time, then review what I learned. A clear process keeps the work predictable.' },
+  { q: 'What are you working on right now?', a: 'I lead a post-login session security platform at Sentinel Layer, build a B2B services marketplace as a software engineer intern at AppOrbits, and finish my B.Tech in Computer Science.' },
+  { q: 'What kind of problems do you like?', a: 'Backends that have to be fast, secure and reliable: real-time APIs, authentication, and systems with clear performance targets. I also enjoy the AI side, from retrieval to agents.' },
+  { q: 'What AI work have you built?', a: 'NOSave is a local retrieval assistant with hybrid search, citations, model routing and safety checks. I also work with LangGraph, LangChain, evaluation with RAGAS and guardrails.' },
+  { q: 'Which stack do you reach for?', a: 'TypeScript with Node, Fastify or Express, or Java with Spring, on PostgreSQL or MongoDB. Python and FastAPI for AI services, React and Next.js for the interface, and AWS with Docker to run it.' },
+  { q: 'Can we work across time zones?', a: 'Yes. Every role I have had so far has been remote. I am based in India and keep to IST, with room to overlap with other time zones.' },
 ]
 
-export const footerCredits = ['Figma', 'React', 'Tailwind CSS', 'Vite']
+export const footerCredits = ['Creativity', 'Stress', 'late nights caffeien', 'Hopes', 'Idea']
