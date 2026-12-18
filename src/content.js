@@ -2,23 +2,35 @@
 // Contact links for LinkedIn and Instagram, and the booking link, are placeholders until you add the real URLs.
 
 export const person = {
-  name: 'Aditya Dhanshetti',
-  initials: 'AD',
-  role: 'Backend and AI engineer',
-  location: 'Solapur, Maharashtra, India',
-  timezone: 'Asia/Kolkata',
-  tzLabel: 'IST',
-  email: 'connect.adityadhanshetti@gmail.com',
-  status: 'Open to work',
-  listening: 'Hard to mind songs',
-  booking: 'https://cal.com/',
-  githubUser: 'adityadhanshetti',
-  links: [
-    { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/aditya-dhanshetti' },
-    { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com/' },
-    { label: 'GitHub', icon: 'github', href: 'https://github.com/adityadhanshetti' },
-  ],
-}
+    name: "Aditya Dhanshetti",
+    initials: "AD",
+    role: "Backend and AI engineer",
+    location: "Solapur, Maharashtra, India",
+    timezone: "Asia/Kolkata",
+    tzLabel: "IST",
+    email: "connect.adityadhanshetti@gmail.com",
+    status: "Open to work",
+    listening: "Hard to mind songs",
+    booking: "https://cal.com/",
+    githubUser: "adityadhanshetti",
+    links: [
+        {
+            label: "LinkedIn",
+            icon: "linkedin",
+            href: "https://www.linkedin.com/in/aditya-dhanshetti/",
+        },
+        {
+            label: "Instagram",
+            icon: "instagram",
+            href: "https://www.instagram.com/aditya_d____/",
+        },
+        {
+            label: "GitHub",
+            icon: "github",
+            href: "https://github.com/adityadhanshetti",
+        },
+    ],
+};
 
 export const chapters = [
   { id: 'top', n: '01', label: 'Hello' },
