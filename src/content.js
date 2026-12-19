@@ -77,9 +77,9 @@ export const experience = [
   {
     company: 'Sentinel Layer Pvt Ltd',
     role: 'Technical Lead',
-    period: 'Apr 2026 – Present',
+    period: 'Apr 2026 – October 2026',
     meta: 'Post-login session security platform · Remote',
-    stats: ['sub-150ms p99 target', '50+ security signals'],
+    stats: ['50+ signals analysis', 'Whole system','Handled a team of 4+ dev','Contributed to GTM'],
     points: [
       'Architected a real-time session monitoring API with a math-first anomaly detection engine, targeting sub-150ms p99 latency.',
       'Led the infrastructure redesign to a production AWS architecture.',
@@ -91,7 +91,7 @@ export const experience = [
     role: 'Software development engineer intern',
     period: 'Jul 2026 – Present',
     meta: 'B2B services marketplace · Remote',
-    stats: ['70+ services'],
+    stats: ['SDLC','UI/UX','Backend flows','Testing','Features Implementation'],
     points: [
       'Architected a production-ready marketplace supporting 70+ services with Next.js 16, Fastify and MongoDB.',
       'Built role-based access control, automated email invitations, and a full-lifecycle lead and quotation system with TypeScript, Express, Prisma and PostgreSQL.',
@@ -102,7 +102,7 @@ export const experience = [
     role: 'Web and AI developer intern',
     period: 'Jul 2024 – Sep 2024',
     meta: 'Admission portal and medical imaging · Remote',
-    stats: [],
+    stats: ['Teamwork','Frontend'],
     points: [
       'Developed an admission portal system.',
       'Contributed to tuberculosis detection using DICOM datasets, and analysed COVID-19 medical data.',
@@ -119,7 +119,7 @@ export const projects = [
             "Hybrid retrieval that combines vector embeddings with BM25 on SQLite FTS5, with streamed answers and source citations.",
             "Model routing with automatic fallback between Colibri and Ollama, plus PII detection and prompt-injection protection.",
         ],
-        tags: ["Python", "FastAPI", "React", "SQLite", "Ollama"],
+        tags: ["Python", "FastAPI", "React", "SQLite", "LLM engine",'Privacy (PII) detection'],
         href: "https://github.com/adityadhanshetti/NoSave",
     },
     {
@@ -127,10 +127,10 @@ export const projects = [
         title: "CampusConnect",
         text: "A collaboration platform that matches students by skill and gives teams private workspaces.",
         points: [
-            "21 frontend pages, real-time chat over STOMP and WebSocket, and a feedback-driven reputation system.",
+            "Simple and modern UI/UX, real-time chat over STOMP and WebSocket, and a feedback-driven reputation system.",
             "Checked with 18 backend tests, 12 frontend tests and a 92-check API smoke test.",
         ],
-        tags: ["React", "Tailwind CSS", "Spring Boot", "MongoDB", "Clerk"],
+        tags: ["React", "Tailwind CSS", "Spring Boot", "MongoDB", "Clerk",'Realtime'],
         href: "https://github.com/adityadhanshetti/CampusConnect",
     },
     {
