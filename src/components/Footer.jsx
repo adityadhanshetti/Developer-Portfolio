@@ -70,7 +70,7 @@ export default function Footer() {
               </div>
           </div>
           <div className="flex flex-col items-center gap-4">
-              <p className="m-0 flex w-full justify-center gap-[0.25em] whitespace-nowrap font-serif md:justify-between md:gap-0 text-[clamp(60px,13.5vw,200px)] leading-[0.92] tracking-[-0.04em] text-[#dedede]">
+              <p className="m-0 flex w-full justify-center gap-[0.25em] whitespace-nowrap font-serif font-normal md:justify-between md:gap-0 text-[clamp(60px,13.5vw,200px)] leading-[0.92] tracking-[-0.04em] text-[#dedede]">
                   <span>{person.name.split(' ')[0]}</span>
                   <span>{person.name.split(' ').slice(1).join(' ')}</span>
               </p>

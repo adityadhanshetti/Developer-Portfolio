@@ -1,13 +1,13 @@
-import { experience, origin, path, person, projects, stack } from '../content'
+import { experience, hero, origin, path, person, projects, stack } from '../content'
 import { usePalette, useTheme } from '../hooks'
-import { btn, chip, cx, display, h2, lead, mono, nudgeRight, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
-import Annot from './Annot'
+import { btn, chip, cx, h2, lead, mono, nudgeRight, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Link from './Link'
 import ProjectCard from './ProjectCard'
 import { CopyEmail } from './chrome'
 import GithubGraph from './GithubGraph'
-import { ArrowRight, ArrowUpRight } from './Icons'
+import { ArrowRight, ArrowUpRight, FileText, Github, Instagram, Linkedin, Mail } from './Icons'
 import Prism from './reactbits/Prism'
+import RotatingWords from './RotatingWords'
 import Row from './Row'
 import VisitCount from './VisitCount'
 
@@ -51,21 +51,61 @@ function HeroPrism() {
   )
 }
 
-/* 01 — Hello */
+const SOCIAL_ICONS = { linkedin: Linkedin, github: Github, instagram: Instagram }
+const iconLink =
+  'group/ic inline-flex h-10 items-center rounded-lg px-2.5 text-text-2 transition-[background-color,color,scale] duration-150 ease-soft hover:bg-raised hover:text-accent-text focus-visible:bg-raised focus-visible:text-accent-text active:scale-95'
+
+/* An icon that unfolds its own name on hover or keyboard focus. The text is also the accessible name. */
+function IconLink({ label, icon: Icon, as: Tag = 'a', ...props }) {
+  return (
+    <Tag className={iconLink} aria-label={label} {...props}>
+      <Icon size={20} />
+      <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-soft group-hover/ic:grid-cols-[1fr] group-focus-visible/ic:grid-cols-[1fr] motion-reduce:transition-none" aria-hidden="true">
+        <span className="overflow-hidden whitespace-nowrap">
+          <span className="block pl-2 text-[13px] font-medium leading-5">{label}</span>
+        </span>
+      </span>
+    </Tag>
+  )
+}
+
+/* 01 — Hello. Name and availability, a tagline, three plain lines, icon links, then the GitHub graph. */
 export function Hero() {
+  const [first, ...rest] = person.name.split(' ')
   return (
     <Row id="top" chapter variant="hero" className="overflow-hidden" lead={<HeroPrism />}>
-      <div className={rise} style={step(0)}>
-        <Annot>font-serif text-7xl tracking-tighter text-balance</Annot>
-        <h1 className={display}>I build secure backends, Creative UI and AI systems that hold up in production</h1>
+      <div className={cx('flex flex-wrap items-center gap-x-4 gap-y-3', rise)} style={step(0)}>
+        <h1 className={h2('text-[clamp(34px,5.6vw,52px)]')}>
+          {first} <span className="text-text-2">{rest.join(' ')}</span>
+        </h1>
+        {/* <span className={cx(status, 'text-accent-text')}>
+          <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+          {person.status}
+        </span> */}
       </div>
-      <div className={rise} style={step(1)}>
-        <Annot>text-lg text-text-2 max-w-xl</Annot>
-        <p className={lead}>
-          I am Aditya, a backend and AI engineer. This page walks through how I got here, where I have worked and what I have built, in that order.
-        </p>
+      <p className={cx(lead, rise)} style={step(1)}>
+        {hero.lead} <RotatingWords words={hero.words} className="text-accent-text" />
+      </p>
+      <div className={rise} style={step(2)}>
+        <CopyEmail className={cx(chip, 'h-8 cursor-pointer gap-2 rounded-full px-3 font-sans text-[13px] text-text-2 transition-colors duration-150 hover:text-text')} label={person.email} />
       </div>
-      <div className={cx(panel, 'px-4 py-5', rise)} style={step(2)}>
+      <div className={cx('mt-1 grid gap-1', rise)} style={step(3)}>
+        {hero.lines.map((line) => (
+          <p key={line.t} className="m-0 text-base leading-6 text-text-2">
+            {line.t}
+            {line.tag && <span className={cx('ml-2 font-mono text-xs', line.tag === 'now' ? 'text-accent-text' : 'text-muted')}>{line.tag}</span>}
+          </p>
+        ))}
+      </div>
+      <nav className={cx('-ml-2.5 -mt-1 flex flex-wrap items-center gap-0.5', rise)} style={step(4)} aria-label="Links">
+        <IconLink label="Email" icon={Mail} href={`mailto:${person.email}`} />
+        {person.links.map((l) => {
+          const Icon = SOCIAL_ICONS[l.icon]
+          return Icon && <IconLink key={l.label} label={l.label} icon={Icon} href={l.href} target="_blank" rel="noreferrer" />
+        })}
+        <IconLink as={Link} label="Resume" icon={FileText} href="/resume" />
+      </nav>
+      <div className={cx(panel, 'mt-4 px-4 py-5', rise)} style={step(5)}>
         <GithubGraph />
       </div>
     </Row>
@@ -158,7 +198,6 @@ export function Work() {
   return (
     <Row id="work" chapter>
       <div className={reveal} data-reveal>
-        <Annot>font-serif text-4xl tracking-tight</Annot>
         <h2 className={h2()}>Things I have built</h2>
       </div>
       <div className="flex flex-col gap-4">
@@ -200,6 +239,7 @@ export function Contact() {
       <div className={cx('flex flex-wrap items-center gap-3', reveal)} data-reveal style={stagger(2)}>
         <a className={btn('primary')} href={`mailto:${person.email}`}>Send an email<ArrowUpRight className={nudgeUp} /></a>
         <CopyEmail />
+        <Link href="/resume" className={btn('secondary')}>View resume</Link>
       </div>
       <div className={cx('mt-4 border-t border-line-strong pt-5', reveal)} data-reveal style={stagger(3)}>
         <VisitCount />

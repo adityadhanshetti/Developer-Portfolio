@@ -31,6 +31,19 @@ export const person = {
     ],
 };
 
+/* The top of the home page. The tagline is "<lead> <one of words>", cycling through the words. `lines` are three
+   plain facts, each with an optional small tag. The name, availability, email and icon links come from `person`. */
+export const hero = {
+  lead: 'Building',
+  words: ['secure backends', 'agentic AI systems', 'session security', 'production-ready APIs','Creative frontend'],
+  lines: [
+    { t: 'Creative Frontend, Backend and AI engineer' },
+    { t: 'SDE intern @AppOrbits', tag: 'now' },
+    { t: 'Tech Lead @Sentinel Layer', tag: 'now' },
+    { t: 'B.Tech in Computer Science, MIT Vishwaprayag University', tag: '2023 – 2027' },
+  ],
+}
+
 export const dock = [
   { id: 'top', label: 'Home' },
   { id: 'story', label: 'Story' },
@@ -144,4 +157,26 @@ export const stack = [
   { group: 'Cloud and tools', items: ['AWS', 'Docker', 'Git and GitHub', 'Railway', 'Vercel', 'Postman'] },
 ]
 
+/* The resume page. The experience, projects and skills on it come from the sections above, so they stay in sync.
+   `file` is the downloadable PDF in /public. */
+export const resume = {
+  file: '/Aditya_Dhanshetti_SDE_AI.pdf',
+  summary:
+    'An engineer experienced in backend engineering, scalable systems, full-stack development and generative AI. Skilled in designing production-ready APIs, AI-powered applications, security systems and distributed architectures. Interested in agentic AI, LLM engineering and building reliable, scalable products.',
+  education: [{ school: 'MIT Vishwaprayag University, Solapur', degree: 'B.Tech in Computer Science Engineering', period: '2023 – Present' }],
+}
+
 export const footerCredits = ['Creativity', 'Stress', 'late nights caffeien', 'Hopes', 'Idea']
+
+/* The pool of quotes. Every page closes with one of them, picked at random on each visit (the same quote
+   is never shown twice in a row). Add as many as you like: { text, by }. `by` is optional.
+   TODO: replace the placeholders with your own quotes. An empty list shows no quote. */
+export const quotes = [
+    { text: "Time Changes and Table always turns", by: "Unknow Author" },
+    {
+        text: "Train like you’ve never won, perform like you’ve never lost",
+        by: "Some random winner",
+    },
+    { text: "Common Sense is what needed", by: "Aditya D" },
+    { text: "It's Always a 50-50% chance if you try", by: "Aditya D" },
+];

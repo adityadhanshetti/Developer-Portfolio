@@ -18,7 +18,7 @@ function Stat({ label, value, note }) {
   return (
     <div className="bg-card p-5">
       <dt className={mono}>{label}</dt>
-      <dd className="m-0 mt-2 font-serif text-[36px] leading-10 tabular-nums text-text">{value}</dd>
+      <dd className="m-0 mt-2 font-display text-[36px] font-medium leading-10 tabular-nums text-text">{value}</dd>
       <dd className={cx(mono, 'm-0 mt-1')}>{note}</dd>
     </div>
   )

@@ -5,7 +5,7 @@ import { useClock } from '../hooks'
 import { btn, cx, status } from '../ui'
 import ContactMenu from './ContactMenu'
 import Link from './Link'
-import { Check, Copy } from './Icons'
+import { Check, Copy, FileText } from './Icons'
 import Row from './Row'
 import PaletteMenu from './PaletteMenu'
 import { MatchToggle } from './ThemeSwitch'
@@ -19,7 +19,7 @@ export function Progress() {
   )
 }
 
-export function CopyEmail({ className = btn('secondary') }) {
+export function CopyEmail({ className = btn('secondary'), label = 'Copy email' }) {
   const [done, setDone] = useState(false)
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -33,7 +33,7 @@ export function CopyEmail({ className = btn('secondary') }) {
   return (
     <button type="button" className={className} onClick={copy} aria-live="polite">
       {done ? <Check /> : <Copy />}
-      {done ? 'Copied' : 'Copy email'}
+      {done ? 'Copied' : label}
     </button>
   )
 }
@@ -42,7 +42,13 @@ export function TopBar() {
   return (
     <Row as="header" variant="bar" sticky>
       <span className={status}>{person.status}</span>
-      <ContactMenu className={cx(btn('secondary', 'sm'), 'cursor-pointer')} />
+      <div className="flex items-center gap-2 max-md:gap-1.5">
+        <Link href="/resume" className={btn('secondary', 'sm')}>
+          <FileText size={14} />
+          Resume
+        </Link>
+        <ContactMenu className={cx(btn('secondary', 'sm'), 'cursor-pointer')} />
+      </div>
     </Row>
   )
 }
@@ -51,7 +57,7 @@ const dockItem =
   'inline-flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border-0 bg-transparent text-[13px] font-medium leading-none transition-[background-color,color,scale] duration-150 ease-soft hover:bg-raised hover:text-text active:scale-[0.97]'
 
 const tab =
-  'relative z-[1] inline-flex h-9 cursor-pointer items-center rounded-[10px] px-3 text-[13px] font-medium leading-none transition-[color,scale,translate] duration-200 ease-soft hover:-translate-y-px active:translate-y-0 active:scale-[0.95] max-md:px-2 max-md:text-[12.5px]'
+  'relative z-[1] inline-flex h-9 cursor-pointer items-center rounded-[10px] px-3 text-[13px] font-medium leading-none transition-[color,scale,translate] duration-200 ease-soft hover:-translate-y-px active:translate-y-0 active:scale-[0.95] max-md:px-1.5 max-md:text-[12px]'
 
 /* Pills are positioned with CSS variables written straight to the DOM, so tab changes never re-render. */
 function point(nav, prefix, el) {

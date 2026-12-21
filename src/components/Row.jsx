@@ -22,8 +22,9 @@ const COL = cx(
 const VARIANT = {
   default: 'flex flex-col gap-6 bg-bg py-12 md:py-16',
   tight: 'flex flex-col gap-6 bg-bg py-10',
+  slim: 'flex flex-col gap-3 bg-bg py-6',
   bar: 'flex h-14 flex-row items-center justify-between gap-4 bg-bg py-0',
-  hero: 'flex flex-col gap-7 pt-14 pb-[72px]',
+  hero: 'flex flex-col gap-3 pt-12 pb-[72px]',
   cta: 'flex flex-col gap-6 bg-bg py-20',
 }
 

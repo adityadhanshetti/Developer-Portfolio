@@ -4,6 +4,8 @@ import { Dock, Progress, TopBar } from './components/chrome'
 import AnalyticsPage from './components/AnalyticsPage'
 import Footer from './components/Footer'
 import ProjectsPage from './components/ProjectsPage'
+import Quote from './components/Quote'
+import ResumePage from './components/ResumePage'
 import { Contact, Craft, Experience, Hero, Story, Work } from './components/sections'
 import { useActiveChapter, useReveal, useScrollProgress } from './hooks'
 import { usePath } from './router'
@@ -12,10 +14,15 @@ const TITLES = {
   '/': 'Aditya Dhanshetti | Backend and AI engineer',
   '/projects': 'Projects | Aditya Dhanshetti',
   '/analytics': 'Visitor analytics | Aditya Dhanshetti',
+  '/resume': 'Resume | Aditya Dhanshetti',
 }
 
 // Pages other than the landing page, and which dock tab stays lit on them.
-const PAGES = { '/projects': { Page: ProjectsPage, tab: 'work' }, '/analytics': { Page: AnalyticsPage, tab: 'contact' } }
+const PAGES = {
+  '/projects': { Page: ProjectsPage, tab: 'work' },
+  '/analytics': { Page: AnalyticsPage, tab: 'contact' },
+  '/resume': { Page: ResumePage, tab: 'experience' },
+}
 
 function Home() {
   return (
@@ -55,6 +62,7 @@ export default function App() {
       <Progress />
       <TopBar />
       {other ? <other.Page /> : <Home />}
+      <Quote key={path} />
       <Footer />
       <Dock active={other ? other.tab : active} />
     </>

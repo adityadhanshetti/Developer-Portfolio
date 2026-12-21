@@ -1,5 +1,6 @@
-@import "@fontsource-variable/geist/index.css";
-@import "@fontsource-variable/geist-mono/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource/poppins/500.css";
 @import "@fontsource/instrument-serif/400.css";
 @import "tailwindcss";
 
@@ -193,8 +194,9 @@
 
 /* Tailwind theme: fonts, easing, and the colors above as utilities (bg-card, text-muted, border-line …) */
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }

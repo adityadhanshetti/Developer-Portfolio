@@ -12,9 +12,9 @@ export const nudgeUp = 'transition-[translate] duration-200 ease-soft group-hove
 /* Type */
 export const mono = 'font-mono text-xs leading-4 text-muted'
 export const eyebrow = 'flex items-center gap-2.5 font-mono text-xs leading-4 text-muted'
-export const display = 'm-0 font-serif text-[clamp(42px,5.4vw,48px)] font-normal leading-[1.03] tracking-[-0.03em] text-balance'
+export const display = 'm-0 font-display text-[clamp(36px,4.6vw,40px)] font-medium leading-[1.05] tracking-[-0.035em] text-balance'
 export const h2 = (size = 'text-[clamp(30px,4.6vw,40px)]') =>
-  cx('m-0 font-serif font-normal leading-[1.1] tracking-[-0.02em] text-balance', size)
+  cx('m-0 font-display font-medium leading-[1.12] tracking-[-0.03em] text-balance', size)
 export const lead = 'm-0 max-w-xl text-[17px] leading-7 text-text-2'
 export const prose = 'm-0 max-w-[38rem] text-[15.5px] leading-[26px] text-text-2'
 export const title = 'm-0 text-base font-medium leading-6 text-text'
@@ -36,7 +36,7 @@ export const linkU =
 export const chip =
   'inline-flex h-6 items-center gap-1.5 rounded-md border border-line px-2 font-mono text-xs leading-none text-text-2'
 export const status =
-  'inline-flex h-7 items-center gap-2.5 rounded-full border border-line-strong bg-card px-3 text-[13px] text-text-2'
+  'inline-flex h-7 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-line-strong bg-card px-3 text-[13px] text-text-2 max-md:gap-2 max-md:px-2.5 max-md:text-[12px]'
 
 /* Surfaces */
 export const panel = 'overflow-hidden rounded-[14px] border border-line-strong bg-card'
