@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { refreshSections } from './analytics'
 import { Dock, Progress, TopBar } from './components/chrome'
+import AnalyticsPage from './components/AnalyticsPage'
 import Footer from './components/Footer'
 import ProjectsPage from './components/ProjectsPage'
 import { Contact, Craft, Experience, Hero, Story, Work } from './components/sections'
@@ -10,7 +11,11 @@ import { usePath } from './router'
 const TITLES = {
   '/': 'Aditya Dhanshetti | Backend and AI engineer',
   '/projects': 'Projects | Aditya Dhanshetti',
+  '/analytics': 'Visitor analytics | Aditya Dhanshetti',
 }
+
+// Pages other than the landing page, and which dock tab stays lit on them.
+const PAGES = { '/projects': { Page: ProjectsPage, tab: 'work' }, '/analytics': { Page: AnalyticsPage, tab: 'contact' } }
 
 function Home() {
   return (
@@ -27,7 +32,7 @@ function Home() {
 
 export default function App() {
   const path = usePath()
-  const onProjects = path === '/projects'
+  const other = PAGES[path]
   const active = useActiveChapter(path)
   const previous = useRef(null)
   useReveal(path)
@@ -35,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     document.title = TITLES[path] ?? TITLES['/']
-    if (!onProjects) refreshSections()
+    if (!other) refreshSections()
 
     // A new page starts at the top, or at the section named in the link (like /#contact). Never animated.
     // On the very first load the browser's own scroll restoration is left alone.
@@ -43,15 +48,15 @@ export default function App() {
     if (target) target.scrollIntoView({ behavior: 'instant' })
     else if (previous.current !== null && previous.current !== path) window.scrollTo({ top: 0, behavior: 'instant' })
     previous.current = path
-  }, [path, onProjects])
+  }, [path, other])
 
   return (
     <>
       <Progress />
       <TopBar />
-      {onProjects ? <ProjectsPage /> : <Home />}
+      {other ? <other.Page /> : <Home />}
       <Footer />
-      <Dock active={onProjects ? 'work' : active} />
+      <Dock active={other ? other.tab : active} />
     </>
   )
 }

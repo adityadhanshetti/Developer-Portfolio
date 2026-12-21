@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { cx, mono } from '../ui'
+import { cx, linkU, mono } from '../ui'
 import { getVisits } from '../visits'
 import { Users } from './Icons'
+import Link from './Link'
 
 /* A small, quiet visitor count. It stays out of the way until the number arrives, and disappears
    entirely if the counter service cannot be reached. */
@@ -32,6 +33,12 @@ export default function VisitCount() {
         <span>
           <b className="font-medium tabular-nums text-text">{count.toLocaleString('en-US')}</b> {count === 1 ? 'visit' : 'visits'} so far
         </span>
+      )}
+      {count != null && (
+        <>
+          <span aria-hidden="true">·</span>
+          <Link href="/analytics" className={linkU}>See the numbers</Link>
+        </>
       )}
     </p>
   )

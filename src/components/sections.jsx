@@ -1,6 +1,6 @@
 import { experience, origin, path, person, projects, stack } from '../content'
 import { usePalette, useTheme } from '../hooks'
-import { btn, chip, cx, display, eyebrow, h2, lead, mono, nudgeRight, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
+import { btn, chip, cx, display, h2, lead, mono, nudgeRight, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Annot from './Annot'
 import Link from './Link'
 import ProjectCard from './ProjectCard'
@@ -57,7 +57,7 @@ export function Hero() {
     <Row id="top" chapter variant="hero" className="overflow-hidden" lead={<HeroPrism />}>
       <div className={rise} style={step(0)}>
         <Annot>font-serif text-7xl tracking-tighter text-balance</Annot>
-        <h1 className={display}>I build secure backends and AI systems that hold up in production</h1>
+        <h1 className={display}>I build secure backends, Creative UI and AI systems that hold up in production</h1>
       </div>
       <div className={rise} style={step(1)}>
         <Annot>text-lg text-text-2 max-w-xl</Annot>
@@ -90,8 +90,8 @@ export function Story() {
           ))}
         </div>
       </Row>
-      <Row variant="tight" aria-label="The path so far">
-        <p className={cx(eyebrow, reveal)} data-reveal><i className="h-px w-6 bg-line-strong" />The path so far</p>
+      <Row variant="tight" aria-label="The timeline">
+        <h2 className={cx(h2(), reveal)} data-reveal>The timeline</h2>
         <ol className="m-0 mt-1 list-none p-0">
           {path.map((s, i) => (
             <li
