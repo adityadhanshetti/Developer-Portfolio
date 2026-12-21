@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { experience, origin, path, person, projects, stack } from '../content'
 import { usePalette, usePathProgress, useTheme } from '../hooks'
-import { btn, chip, cx, display, eyebrow, h2, lead, linkU, mono, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
+import { btn, chip, cx, display, eyebrow, h2, lead, mono, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Annot from './Annot'
 import { CopyEmail } from './chrome'
 import GithubGraph from './GithubGraph'
@@ -285,7 +285,6 @@ export function Contact() {
       <div className={cx('flex flex-wrap items-center gap-3', reveal)} data-reveal style={stagger(2)}>
         <a className={btn('primary')} href={`mailto:${person.email}`}>Send an email<ArrowUpRight className={nudgeUp} /></a>
         <CopyEmail />
-        <a className={cx(linkU, 'ml-2 text-text-2 hover:text-text')} href={person.booking}>Book a call</a>
       </div>
       <div className={cx('mt-4 border-t border-line-strong pt-5', reveal)} data-reveal style={stagger(3)}>
         <VisitCount />

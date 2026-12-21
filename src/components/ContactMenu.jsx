@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { person } from '../content'
 import { cx } from '../ui'
-import { ArrowLeft, ArrowUpRight, Calendar, Check, ChevronDown, ChevronRight, Copy, Github, Instagram, Linkedin, Mail, XLogo } from './Icons'
+import { ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronRight, Copy, Github, Instagram, Linkedin, Mail, XLogo } from './Icons'
 
 /* Blur glide menu, adapted from MicroKit (https://microkit.co/components/blur-glide-menu).
    Steps blur before they glide aside, while the surface animates to the height of the step arriving.
    Rows come from your content, so adding a contact is one line in src/content.js. */
 
-const ICONS = { mail: Mail, linkedin: Linkedin, instagram: Instagram, github: Github, x: XLogo, calendar: Calendar, copy: Copy }
+const ICONS = { mail: Mail, linkedin: Linkedin, instagram: Instagram, github: Github, x: XLogo, copy: Copy }
 
 /* One small motion per icon, played on hover or keyboard focus. Press squishes them all (see the row). */
 const ICON_MOTION = {
@@ -17,7 +17,6 @@ const ICON_MOTION = {
   instagram: 'hot:rotate-12 hot:scale-110', // the lens turns
   github: 'hot:animate-[wiggle_480ms_ease-in-out]', // a quick shake
   x: 'hot:rotate-90 hot:scale-105', // a quarter turn
-  calendar: 'hot:translate-y-0.5 hot:scale-110', // a page drops
   copy: 'hot:translate-x-px hot:-translate-y-px hot:scale-110', // slides off the page
 }
 
@@ -35,7 +34,6 @@ const rootPanel = {
       },
     },
     ...person.links.map((l) => ({ id: l.label.toLowerCase(), label: l.label, icon: l.icon, href: l.href })),
-    { id: 'call', label: 'Book a call', icon: 'calendar', href: person.booking },
   ],
 }
 

@@ -1,5 +1,5 @@
 // Everything you read on the page lives here, filled in from the resume.
-// Contact links for LinkedIn and Instagram, and the booking link, are placeholders until you add the real URLs.
+// Contact links for LinkedIn and Instagram are placeholders until you add the real URLs.
 
 export const person = {
     name: "Aditya Dhanshetti",
@@ -11,7 +11,6 @@ export const person = {
     email: "connect.adityadhanshetti@gmail.com",
     status: "Open to work",
     listening: "Hard to mind songs",
-    booking: "https://cal.com/",
     githubUser: "adityadhanshetti",
     links: [
         {

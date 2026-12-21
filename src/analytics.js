@@ -15,7 +15,7 @@ export function track(name, props) {
   else queue.push([name, props])
 }
 
-/* One listener covers every outbound link on the page: GitHub, LinkedIn, project repos, the booking link. */
+/* One listener covers every outbound link on the page: GitHub, LinkedIn, project repos. */
 function trackLinks() {
   document.addEventListener('click', (e) => {
     const a = e.target instanceof Element ? e.target.closest('a[href]') : null
