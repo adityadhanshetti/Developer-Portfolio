@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { track } from '../analytics'
 import { dock, dockFor, person } from '../content'
 import { useClock } from '../hooks'
 import { btn, cx, status } from '../ui'
@@ -23,6 +24,7 @@ export function CopyEmail({ className = btn('secondary') }) {
   useEffect(() => () => clearTimeout(timer.current), [])
   const copy = async () => {
     try { await navigator.clipboard.writeText(person.email) } catch { /* clipboard blocked, still confirm */ }
+    track('email_copied', { source: 'button' })
     setDone(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setDone(false), 1800)

@@ -2,9 +2,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
+import { initAnalytics } from './analytics'
 import { initBrand } from './theme'
 
 initBrand()
+initAnalytics()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { track } from '../analytics'
 import { person } from '../content'
 import { cx } from '../ui'
 import { ArrowLeft, ArrowUpRight, Calendar, Check, ChevronDown, ChevronRight, Copy, Github, Instagram, Linkedin, Mail, XLogo } from './Icons'
@@ -201,9 +202,10 @@ export default function ContactMenu({ className }) {
   }
 
   const select = async (row) => {
-    if (row.panel) return enter(row.id)
+    if (row.panel) { track('contact_email_opened'); return enter(row.id) }
     if (row.copy) {
       try { await navigator.clipboard.writeText(row.copy) } catch { /* clipboard blocked, still confirm */ }
+      track('email_copied', { source: 'menu' })
       setCopied(row.id)
       clearTimeout(copyTimer.current)
       copyTimer.current = setTimeout(() => { setCopied(null); dismiss() }, 1100)
@@ -245,7 +247,7 @@ export default function ContactMenu({ className }) {
         ref={triggerRef}
         aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => (open ? dismiss() : setOpen(true))}
+        onClick={() => { if (open) dismiss(); else { track('contact_menu_opened'); setOpen(true) } }}
         className={className}
       >
         Get in touch

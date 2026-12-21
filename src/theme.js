@@ -1,4 +1,5 @@
 import { flushSync } from 'react-dom'
+import { track } from './analytics'
 
 /* Theme store shared by the hook and the switcher buttons. The root element is the source of truth. */
 const listeners = new Set()
@@ -27,6 +28,7 @@ export function applyTheme(theme) {
   root.dataset.theme = theme
   root.style.colorScheme = theme
   try { localStorage.setItem('theme', theme) } catch { /* private mode */ }
+  track('theme_changed', { theme })
   // Notified synchronously, so flushSync paints the new icons into the view transition's new snapshot.
   for (const l of listeners) l()
 }
@@ -48,6 +50,7 @@ export function readPalette() {
 export function applyPalette(id) {
   document.documentElement.dataset.palette = id
   try { localStorage.setItem('palette', id) } catch { /* private mode */ }
+  track('palette_changed', { palette: id })
   for (const l of listeners) l()
 }
 
