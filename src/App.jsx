@@ -1,6 +1,6 @@
 import { Dock, Progress, TopBar } from './components/chrome'
 import Footer from './components/Footer'
-import { Contact, Craft, Experience, Faq, Hero, Story, Work } from './components/sections'
+import { Contact, Craft, Experience, Hero, Story, Work } from './components/sections'
 import { useActiveChapter, useReveal, useScrollProgress } from './hooks'
 
 export default function App() {
@@ -18,7 +18,6 @@ export default function App() {
         <Experience />
         <Work />
         <Craft />
-        <Faq />
         <Contact />
       </main>
       <Footer />

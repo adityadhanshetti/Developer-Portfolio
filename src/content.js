@@ -38,8 +38,7 @@ export const chapters = [
   { id: 'experience', n: '03', label: 'Experience' },
   { id: 'work', n: '04', label: 'Projects' },
   { id: 'craft', n: '05', label: 'Craft' },
-  { id: 'faq', n: '06', label: 'Questions' },
-  { id: 'contact', n: '07', label: 'Say hello' },
+  { id: 'contact', n: '06', label: 'Say hello' },
 ]
 
 export const dock = [
@@ -50,7 +49,7 @@ export const dock = [
   { id: 'contact', label: 'Contact' },
 ]
 // Which dock item lights up for each chapter
-export const dockFor = { top: 'top', story: 'story', experience: 'experience', work: 'work', craft: 'work', faq: 'contact', contact: 'contact', footer: 'contact' }
+export const dockFor = { top: 'top', story: 'story', experience: 'experience', work: 'work', craft: 'work', contact: 'contact', footer: 'contact' }
 
 export const origin = {
   title: 'I design the system first, then build it one piece at a time',
@@ -153,15 +152,6 @@ export const stack = [
   { group: 'GenAI and agents', items: ['Agentic AI', 'Multi-agent systems', 'LangGraph', 'LangChain', 'RAG', 'RAGAS', 'LLM evaluation', 'AI guardrails', 'Ollama', 'Hugging Face', 'Fine-tuning', 'Prompt engineering'] },
   { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQLite', 'Redis', 'Vector databases'] },
   { group: 'Cloud and tools', items: ['AWS', 'Docker', 'Git and GitHub', 'Railway', 'Vercel', 'Postman'] },
-]
-
-export const faq = [
-  { q: 'How do you approach a new problem?', a: 'The same way each time. I define the goal and the constraints, design the system on paper, break it into steps, build and test one step at a time, then review what I learned. A clear process keeps the work predictable.' },
-  { q: 'What are you working on right now?', a: 'I lead a post-login session security platform at Sentinel Layer, build a B2B services marketplace as a software engineer intern at AppOrbits, and finish my B.Tech in Computer Science.' },
-  { q: 'What kind of problems do you like?', a: 'Backends that have to be fast, secure and reliable: real-time APIs, authentication, and systems with clear performance targets. I also enjoy the AI side, from retrieval to agents.' },
-  { q: 'What AI work have you built?', a: 'NOSave is a local retrieval assistant with hybrid search, citations, model routing and safety checks. I also work with LangGraph, LangChain, evaluation with RAGAS and guardrails.' },
-  { q: 'Which stack do you reach for?', a: 'TypeScript with Node, Fastify or Express, or Java with Spring, on PostgreSQL or MongoDB. Python and FastAPI for AI services, React and Next.js for the interface, and AWS with Docker to run it.' },
-  { q: 'Can we work across time zones?', a: 'Yes. Every role I have had so far has been remote. I am based in India and keep to IST, with room to overlap with other time zones.' },
 ]
 
 export const footerCredits = ['Creativity', 'Stress', 'late nights caffeien', 'Hopes', 'Idea']

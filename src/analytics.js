@@ -43,7 +43,7 @@ function trackSections() {
     },
     { rootMargin: '0px 0px -40% 0px' },
   )
-  for (const id of ['top', 'story', 'experience', 'work', 'craft', 'faq', 'contact']) {
+  for (const id of ['top', 'story', 'experience', 'work', 'craft', 'contact']) {
     const el = document.getElementById(id)
     if (el) io.observe(el)
   }

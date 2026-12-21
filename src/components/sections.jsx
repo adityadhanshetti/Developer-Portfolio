@@ -1,14 +1,14 @@
 import { useRef } from 'react'
-import { experience, faq, origin, path, person, projects, stack } from '../content'
+import { experience, origin, path, person, projects, stack } from '../content'
 import { usePalette, usePathProgress, useTheme } from '../hooks'
 import { btn, chip, cx, display, eyebrow, h2, lead, linkU, mono, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Annot from './Annot'
 import { CopyEmail } from './chrome'
 import GithubGraph from './GithubGraph'
-import { ArrowUpRight, Briefcase, GitBranch, Layers, Plus, Shield, Terminal, Users } from './Icons'
+import { ArrowUpRight, Briefcase, GitBranch, Layers, Shield, Terminal, Users } from './Icons'
 import Prism from './reactbits/Prism'
 import Row from './Row'
-import { ThemeSwitchTrio } from './ThemeSwitch'
+import VisitCount from './VisitCount'
 
 const STEP_ICONS = { terminal: Terminal, briefcase: Briefcase, users: Users, layers: Layers, branch: GitBranch, shield: Shield }
 
@@ -275,32 +275,11 @@ export function Craft() {
   )
 }
 
-/* 06 — Questions */
-export function Faq() {
-  return (
-    <Row id="faq" chapter>
-      <Chapter n="06" label="Questions" />
-      <h2 className={cx(h2(), reveal)} data-reveal>Questions, answered</h2>
-      <div className={cx('flex flex-col', reveal)} data-reveal style={stagger(1)}>
-        {faq.map((f, i) => (
-          <details key={f.q} open={i === 0} className="group/d border-t border-line-strong last:border-b">
-            <summary className="group/s flex cursor-pointer list-none items-center justify-between gap-4 py-[18px] text-[15.5px] font-medium text-text [&::-webkit-details-marker]:hidden">
-              {f.q}
-              <Plus className="flex-none text-muted transition-[rotate,color] duration-200 ease-soft group-hover/s:text-text group-open/d:rotate-45 group-open/d:text-accent-text" />
-            </summary>
-            <p className="m-0 max-w-xl animate-[fade_300ms_var(--ease)_both] pb-5 text-[15px] leading-6 text-text-2">{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </Row>
-  )
-}
-
-/* 07 — Say hello */
+/* 06 — Say hello */
 export function Contact() {
   return (
     <Row id="contact" chapter variant="cta">
-      <Chapter n="07" label="Say hello" />
+      <Chapter n="06" label="Say hello" />
       <h2 className={cx(h2('text-[clamp(34px,5.4vw,48px)]'), reveal)} data-reveal>Building something that needs a serious backend or an AI feature? Let us talk</h2>
       <p className={cx(lead, reveal)} data-reveal style={stagger(1)}>Send a short note about the problem, the stack and the timeline. I read every message and reply by email.</p>
       <div className={cx('flex flex-wrap items-center gap-3', reveal)} data-reveal style={stagger(2)}>
@@ -308,9 +287,8 @@ export function Contact() {
         <CopyEmail />
         <a className={cx(linkU, 'ml-2 text-text-2 hover:text-text')} href={person.booking}>Book a call</a>
       </div>
-      <div className={cx('mt-4 flex flex-col gap-3 border-t border-line-strong pt-6', reveal)} data-reveal style={stagger(3)}>
-        <p className={mono}>Pick how the theme switches</p>
-        <ThemeSwitchTrio />
+      <div className={cx('mt-4 border-t border-line-strong pt-5', reveal)} data-reveal style={stagger(3)}>
+        <VisitCount />
       </div>
     </Row>
   )
