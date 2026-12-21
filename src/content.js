@@ -64,11 +64,11 @@ export const origin = {
 }
 
 export const path = [
-  { year: '2023', icon: 'terminal', title: 'Started a B.Tech in Computer Science', place: 'MIT Vishwaprayag University, Solapur', text: 'The start of the degree I am still working on.' },
-  { year: '2024', icon: 'briefcase', title: 'Web and AI developer intern', place: 'E-arth Solutions', text: 'Built an admission portal and contributed to tuberculosis detection using DICOM datasets and COVID-19 medical data analysis.' },
-  { year: 'Apr 2026', icon: 'shield', title: 'Technical Lead', place: 'Sentinel Layer', text: 'Took the lead on a post-login session security platform, from the monitoring API to the AWS architecture.' },
-  { year: 'Jul 2026', icon: 'users', title: 'Software development engineer intern', place: 'AppOrbits', text: 'Started architecting a B2B services marketplace alongside the lead role.' },
-  { year: 'Now', icon: 'branch', title: 'Going deeper into agentic AI', place: 'Ongoing', text: 'Working with LangGraph, multi-agent systems, evaluation and guardrails, so AI features can be trusted in production.' },
+  { year: '2023', title: 'Started my B.Tech in Computer Science', place: 'MIT Vishwaprayag University, Solapur', text: 'The degree I am still finishing.' },
+  { year: 'Jul 2024', title: 'Web and AI developer intern', place: 'E-arth Solutions', text: 'Built an admission portal and worked on tuberculosis detection with DICOM imaging data.' },
+  { year: 'Apr 2026', title: 'Technical Lead', place: 'Sentinel Layer', text: 'Leading a session security platform, from the monitoring API to the AWS architecture.' },
+  { year: 'Jul 2026', title: 'Software development engineer intern', place: 'AppOrbits', text: 'Building a B2B marketplace for 70+ services with Next.js, Fastify and MongoDB.' },
+  { year: 'Now', title: 'Going deeper into agentic AI', place: 'Ongoing', text: 'LangGraph, multi-agent systems and evaluation, so AI features can be trusted in production.' },
 ]
 
 export const experience = [

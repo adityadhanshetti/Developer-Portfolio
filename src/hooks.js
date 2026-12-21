@@ -81,30 +81,3 @@ export function useScrollProgress() {
     }
   }, [])
 }
-
-/** Draws the story path as you scroll and lights each step once the line reaches it. */
-export function usePathProgress(ref) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const steps = [...el.querySelectorAll('[data-step]')]
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const rect = el.getBoundingClientRect()
-      const reach = window.innerHeight * 0.62 - rect.top
-      const p = clamp(reach / rect.height)
-      el.style.setProperty('--pp', p.toFixed(4))
-      steps.forEach((s) => s.classList.toggle('on', reach >= s.offsetTop + 10))
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [ref])
-}

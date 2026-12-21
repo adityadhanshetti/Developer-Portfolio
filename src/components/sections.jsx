@@ -1,16 +1,13 @@
-import { useRef } from 'react'
 import { experience, origin, path, person, projects, stack } from '../content'
-import { usePalette, usePathProgress, useTheme } from '../hooks'
+import { usePalette, useTheme } from '../hooks'
 import { btn, chip, cx, display, eyebrow, h2, lead, mono, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Annot from './Annot'
 import { CopyEmail } from './chrome'
 import GithubGraph from './GithubGraph'
-import { ArrowUpRight, Briefcase, GitBranch, Layers, Shield, Terminal, Users } from './Icons'
+import { ArrowUpRight } from './Icons'
 import Prism from './reactbits/Prism'
 import Row from './Row'
 import VisitCount from './VisitCount'
-
-const STEP_ICONS = { terminal: Terminal, briefcase: Briefcase, users: Users, layers: Layers, branch: GitBranch, shield: Shield }
 
 const Chapter = ({ n, label }) => (
   <p className={eyebrow}>
@@ -83,8 +80,6 @@ export function Hero() {
 
 /* 02 — Origin */
 export function Story() {
-  const ref = useRef(null)
-  usePathProgress(ref)
   return (
     <>
       <Row id="story" chapter>
@@ -104,37 +99,23 @@ export function Story() {
       </Row>
       <Row variant="tight" aria-label="The path so far">
         <p className={cx(eyebrow, reveal)} data-reveal><i className="h-px w-6 bg-line-strong" />The path so far</p>
-        <div ref={ref} className="relative mt-2 flex flex-col [--pp:0]">
-          {/* Track: dashed ahead of the line, solid accent behind it, and a short comet trail at the tip */}
-          <div className="pointer-events-none absolute inset-y-3.5 left-3.5 w-px" aria-hidden="true">
-            <i className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,var(--line-strong)_0_4px,transparent_4px_9px)]" />
-            <i className="absolute inset-0 origin-top bg-accent [transform:scaleY(var(--pp))]" />
-            <i className="absolute left-1/2 h-12 w-[3px] -translate-x-1/2 -translate-y-full rounded-full bg-[linear-gradient(to_bottom,transparent,var(--accent))] [top:calc(var(--pp)*100%)]" />
-          </div>
-          {path.map((s) => {
-            const Icon = STEP_ICONS[s.icon]
-            return (
-              <div
-                key={s.year}
-                data-step
-                className="group/step relative grid grid-cols-1 gap-1 pb-10 pl-12 last:pb-0 md:grid-cols-[84px_1fr] md:gap-4"
-              >
-                {/* Node: ring and icon light up and pop when the line arrives */}
-                <span className="absolute -top-0.5 left-0 grid size-7 place-items-center rounded-full border border-line-strong bg-bg text-muted transition-[border-color,color,background-color] duration-300 ease-soft group-[.on]/step:animate-[pop_420ms_var(--ease)] group-[.on]/step:border-accent group-[.on]/step:bg-card group-[.on]/step:text-accent-text">
-                  <Icon size={14} />
-                </span>
-                {/* Connector from the line to the card, drawn once reached */}
-                <i className="absolute top-3 left-7 h-px w-4 origin-left bg-accent transition-transform duration-300 ease-soft [transition-delay:120ms] js:scale-x-0 js:group-[.on]/step:scale-x-100" aria-hidden="true" />
-                <span className={cx(mono, 'pt-0.5 tabular-nums transition-colors duration-300 ease-soft group-[.on]/step:text-accent-text')}>{s.year}</span>
-                <div className="transition-[opacity,translate] duration-500 ease-soft js:translate-x-1.5 js:opacity-40 js:group-[.on]/step:translate-x-0 js:group-[.on]/step:opacity-100">
-                  <p className={title}>{s.title}</p>
-                  <p className={cx(mono, 'mt-0.5')}>{s.place}</p>
-                  <p className={cx(small, 'mt-2')}>{s.text}</p>
-                </div>
+        <ol className="m-0 mt-1 list-none p-0">
+          {path.map((s, i) => (
+            <li
+              key={s.year}
+              data-reveal
+              style={stagger(i)}
+              className={cx('group/row grid grid-cols-1 gap-1 border-t border-line py-5 last:border-b md:grid-cols-[112px_1fr] md:gap-6', reveal)}
+            >
+              <span className={cx(mono, 'tabular-nums transition-colors duration-200 ease-soft group-hover/row:text-text', i === path.length - 1 && 'text-accent-text')}>{s.year}</span>
+              <div>
+                <p className={title}>{s.title}</p>
+                <p className={cx(mono, 'mt-0.5')}>{s.place}</p>
+                <p className={cx(small, 'mt-2 max-w-[34rem]')}>{s.text}</p>
               </div>
-            )
-          })}
-        </div>
+            </li>
+          ))}
+        </ol>
       </Row>
     </>
   )
