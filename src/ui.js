@@ -6,6 +6,7 @@ export const reveal =
   'js:opacity-0 js:translate-y-2.5 js:seen:opacity-100 js:seen:translate-y-0 transition-[opacity,translate] duration-500 ease-soft [transition-delay:calc(var(--d,0)*50ms)]'
 export const rise = 'animate-[rise_560ms_var(--ease)_calc(var(--i,0)*70ms)_both]'
 export const nudgeDown = 'transition-[translate] duration-200 ease-soft group-hover/btn:translate-y-0.5'
+export const nudgeRight = 'transition-[translate] duration-200 ease-soft group-hover/btn:translate-x-0.5'
 export const nudgeUp = 'transition-[translate] duration-200 ease-soft group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5'
 
 /* Type */

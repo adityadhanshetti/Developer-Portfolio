@@ -1,21 +1,16 @@
 import { experience, origin, path, person, projects, stack } from '../content'
 import { usePalette, useTheme } from '../hooks'
-import { btn, chip, cx, display, eyebrow, h2, lead, mono, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
+import { btn, chip, cx, display, eyebrow, h2, lead, mono, nudgeRight, nudgeUp, panel, prose, reveal, rise, small, title } from '../ui'
 import Annot from './Annot'
+import Link from './Link'
+import ProjectCard from './ProjectCard'
 import { CopyEmail } from './chrome'
 import GithubGraph from './GithubGraph'
-import { ArrowUpRight } from './Icons'
+import { ArrowRight, ArrowUpRight } from './Icons'
 import Prism from './reactbits/Prism'
 import Row from './Row'
 import VisitCount from './VisitCount'
 
-const Chapter = ({ n, label }) => (
-  <p className={eyebrow}>
-    <b className="font-medium tabular-nums text-accent-text">{n}</b>
-    <i className="h-px w-6 bg-line-strong" />
-    {label}
-  </p>
-)
 const stagger = (i) => ({ '--d': Math.min(i, 6) })
 const step = (i) => ({ '--i': i })
 
@@ -60,18 +55,17 @@ function HeroPrism() {
 export function Hero() {
   return (
     <Row id="top" chapter variant="hero" className="overflow-hidden" lead={<HeroPrism />}>
-      <div className={rise} style={step(0)}><Chapter n="01" label="Hello" /></div>
-      <div className={rise} style={step(1)}>
+      <div className={rise} style={step(0)}>
         <Annot>font-serif text-7xl tracking-tighter text-balance</Annot>
         <h1 className={display}>I build secure backends and AI systems that hold up in production</h1>
       </div>
-      <div className={rise} style={step(2)}>
+      <div className={rise} style={step(1)}>
         <Annot>text-lg text-text-2 max-w-xl</Annot>
         <p className={lead}>
           I am Aditya, a backend and AI engineer. This page walks through how I got here, where I have worked and what I have built, in that order.
         </p>
       </div>
-      <div className={cx(panel, 'px-4 py-5', rise)} style={step(3)}>
+      <div className={cx(panel, 'px-4 py-5', rise)} style={step(2)}>
         <GithubGraph />
       </div>
     </Row>
@@ -83,7 +77,6 @@ export function Story() {
   return (
     <>
       <Row id="story" chapter>
-        <Chapter n="02" label="Origin" />
         <h2 className={cx(h2(), reveal)} data-reveal>{origin.title}</h2>
         <div data-reveal className={reveal} style={stagger(1)}>
           {origin.body.map((p, i) => <p key={p} className={cx(prose, i > 0 && 'mt-4')}>{p}</p>)}
@@ -125,7 +118,6 @@ export function Story() {
 export function Experience() {
   return (
     <Row id="experience" chapter>
-      <Chapter n="03" label="Experience" />
       <h2 className={cx(h2(), reveal)} data-reveal>Where I have worked</h2>
       <div className="flex flex-col gap-8">
         {experience.map((e, i) => (
@@ -159,80 +151,24 @@ export function Experience() {
   )
 }
 
-/* Small product renders for each project, drawn in code */
-const thumb = 'flex h-[132px] min-w-0 flex-col justify-center gap-2 overflow-hidden rounded-lg border border-line bg-bg p-3 font-mono text-[11px] leading-[14px] text-text-2 md:h-full md:min-h-[116px]'
-const bubble = 'm-0 max-w-[82%] rounded-[10px] px-2.5 py-1.5'
+/* 04 — Projects: the first three, as plain text cards. The rest, with images, live on /projects. */
+const FEATURED = 3
 
-function Thumb({ id }) {
-  if (id === 'nosave') {
-    return (
-      <div className={thumb} aria-hidden="true">
-        <p className={cx(bubble, 'bg-raised text-text')}>What does the policy say about refunds?</p>
-        <div className="grid gap-1">
-          {['92%', '78%', '54%'].map((w) => <i key={w} className="block h-1 rounded-full bg-raised" style={{ width: w }} />)}
-        </div>
-        <div className="flex gap-1.5">
-          <span className="whitespace-nowrap rounded border border-line px-1.5 py-0.5 text-accent-text">[1] policy.pdf</span>
-          <span className="whitespace-nowrap rounded border border-line px-1.5 py-0.5">[2] faq.md</span>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'campusconnect') {
-    return (
-      <div className={thumb} aria-hidden="true">
-        <div className="flex items-center gap-2">
-          <span className="grid size-5 flex-none place-items-center rounded-full bg-raised text-[9px] text-text">AK</span>
-          <span className="truncate">React + Spring</span>
-        </div>
-        <p className={cx(bubble, 'bg-accent text-on-accent')}>Want to team up?</p>
-        <p className={cx(bubble, 'self-end bg-raised text-text')}>Yes, open a workspace</p>
-      </div>
-    )
-  }
-  return (
-    <div className={thumb} aria-hidden="true">
-      <p className="m-0 rounded-md bg-raised p-2 text-text">Explain {'{{topic}}'} simply</p>
-      <div className="flex items-center gap-2">
-        <span className="rounded border border-line px-1.5 py-0.5 text-accent-text">v3</span>
-        <span>1 variable</span>
-      </div>
-    </div>
-  )
-}
-
-/* 04 — Projects */
 export function Work() {
   return (
     <Row id="work" chapter>
-      <Chapter n="04" label="Projects" />
       <div className={reveal} data-reveal>
         <Annot>font-serif text-4xl tracking-tight</Annot>
         <h2 className={h2()}>Things I have built</h2>
       </div>
       <div className="flex flex-col gap-4">
-        {projects.map((p, i) => (
-          <a
-            key={p.id}
-            href={p.href}
-            data-reveal
-            style={stagger(i)}
-            className={cx('group/card grid grid-cols-1 gap-5 overflow-hidden rounded-2xl border border-line-strong bg-card p-3 transition-[border-color,opacity,translate] hover:border-[color-mix(in_oklab,var(--accent)_40%,var(--line-strong))] md:grid-cols-[212px_1fr_auto] md:pr-5', reveal)}
-          >
-            <Thumb id={p.id} />
-            <div className="py-1">
-              <p className={title}>{p.title}</p>
-              <p className={cx(small, 'mt-1')}>{p.text}</p>
-              <ul className="m-0 mt-3 grid list-none gap-1.5 p-0">
-                {p.points.map((pt) => (
-                  <li key={pt} className="relative pl-4 text-[13px] leading-5 text-text-2 before:absolute before:top-2.5 before:left-0 before:h-px before:w-2 before:bg-muted">{pt}</li>
-                ))}
-              </ul>
-              <div className="mt-3 flex flex-wrap gap-1.5">{p.tags.map((t) => <span className={chip} key={t}>{t}</span>)}</div>
-            </div>
-            <ArrowUpRight size={18} className="text-muted transition-[translate,color] duration-200 ease-soft group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-accent-text max-md:hidden" />
-          </a>
-        ))}
+        {projects.slice(0, FEATURED).map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
+      </div>
+      <div className={reveal} data-reveal>
+        <Link href="/projects" className={btn('secondary')}>
+          All projects
+          <ArrowRight className={nudgeRight} />
+        </Link>
       </div>
     </Row>
   )
@@ -242,7 +178,6 @@ export function Work() {
 export function Craft() {
   return (
     <Row id="craft" chapter>
-      <Chapter n="05" label="Craft" />
       <h2 className={cx(h2(), reveal)} data-reveal>The tools I reach for</h2>
       <div className={cx('grid grid-cols-1 md:grid-cols-2', panel, reveal)} data-reveal style={stagger(1)}>
         {stack.map((g) => (
@@ -260,7 +195,6 @@ export function Craft() {
 export function Contact() {
   return (
     <Row id="contact" chapter variant="cta">
-      <Chapter n="06" label="Say hello" />
       <h2 className={cx(h2('text-[clamp(34px,5.4vw,48px)]'), reveal)} data-reveal>Building something that needs a serious backend or an AI feature? Let us talk</h2>
       <p className={cx(lead, reveal)} data-reveal style={stagger(1)}>Send a short note about the problem, the stack and the timeline. I read every message and reply by email.</p>
       <div className={cx('flex flex-wrap items-center gap-3', reveal)} data-reveal style={stagger(2)}>

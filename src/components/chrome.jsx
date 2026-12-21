@@ -4,6 +4,7 @@ import { dock, dockFor, person } from '../content'
 import { useClock } from '../hooks'
 import { btn, cx, status } from '../ui'
 import ContactMenu from './ContactMenu'
+import Link from './Link'
 import { Check, Copy } from './Icons'
 import Row from './Row'
 import PaletteMenu from './PaletteMenu'
@@ -107,16 +108,16 @@ export function Dock({ active }) {
           point(navRef.current, 'h', e.currentTarget)
         }
         return (
-          <a
+          <Link
             key={d.id}
-            href={`#${d.id}`}
+            href={`/#${d.id}`}
             aria-current={on ? 'true' : undefined}
             onMouseEnter={hover}
             onFocus={hover}
             className={cx(tab, on ? 'text-text' : 'text-muted hover:text-text')}
           >
             {d.label}
-          </a>
+          </Link>
         )
       })}
       <span className="mx-1 h-5 w-px bg-line-strong" aria-hidden="true" />

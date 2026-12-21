@@ -31,15 +31,6 @@ export const person = {
     ],
 };
 
-export const chapters = [
-  { id: 'top', n: '01', label: 'Hello' },
-  { id: 'story', n: '02', label: 'Origin' },
-  { id: 'experience', n: '03', label: 'Experience' },
-  { id: 'work', n: '04', label: 'Projects' },
-  { id: 'craft', n: '05', label: 'Craft' },
-  { id: 'contact', n: '06', label: 'Say hello' },
-]
-
 export const dock = [
   { id: 'top', label: 'Home' },
   { id: 'story', label: 'Story' },

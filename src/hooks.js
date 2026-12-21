@@ -27,8 +27,8 @@ export function useClock(tz) {
   return time
 }
 
-/** Adds .in to [data-reveal] elements the first time they enter the viewport. */
-export function useReveal() {
+/** Adds .in to [data-reveal] elements the first time they enter the viewport. Re-runs when the page (route) changes. */
+export function useReveal(page) {
   useEffect(() => {
     const els = [...document.querySelectorAll('[data-reveal]')]
     if (!('IntersectionObserver' in window)) {
@@ -43,11 +43,11 @@ export function useReveal() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [page])
 }
 
 /** Which chapter is crossing the middle of the viewport. */
-export function useActiveChapter() {
+export function useActiveChapter(page) {
   const [active, setActive] = useState('top')
   useEffect(() => {
     const els = [...document.querySelectorAll('[data-chapter]')]
@@ -57,7 +57,7 @@ export function useActiveChapter() {
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [page])
   return active
 }
 

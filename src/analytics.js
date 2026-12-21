@@ -29,10 +29,15 @@ function trackLinks() {
 }
 
 /* Fires once per section, the first time its top edge reaches the upper 60% of the screen. Unlike an
-   "x% visible" rule, this also works for sections taller than the viewport. */
-function trackSections() {
-  const seen = new Set()
-  const io = new IntersectionObserver(
+   "x% visible" rule, this also works for sections taller than the viewport. Safe to call again after a
+   page change: sections already reported are skipped, and only ones present on the page are observed. */
+const seen = new Set()
+let io = null
+const SECTIONS = ['top', 'story', 'experience', 'work', 'craft', 'contact']
+
+export function refreshSections() {
+  if (!KEY) return
+  io ??= new IntersectionObserver(
     (entries) => {
       for (const en of entries) {
         if (!en.isIntersecting || seen.has(en.target.id)) continue
@@ -43,9 +48,9 @@ function trackSections() {
     },
     { rootMargin: '0px 0px -40% 0px' },
   )
-  for (const id of ['top', 'story', 'experience', 'work', 'craft', 'contact']) {
+  for (const id of SECTIONS) {
     const el = document.getElementById(id)
-    if (el) io.observe(el)
+    if (el && !seen.has(id)) io.observe(el)
   }
 }
 
@@ -66,7 +71,7 @@ export function initAnalytics() {
       person_profiles: 'identified_only', // anonymous visits stay anonymous
       respect_dnt: true,
       autocapture: false, // only the named events above are sent
-      capture_pageview: true,
+      capture_pageview: 'history_change', // also counts the /projects page when visitors move between pages
       capture_pageleave: true,
       disable_session_recording: true,
     })
@@ -74,7 +79,7 @@ export function initAnalytics() {
     for (const [name, props] of queue.splice(0)) posthog.capture(name, props)
   }
   const onLoad = () => {
-    waitForPage(trackSections) // events queue until PostHog is ready, so this does not wait for the download
+    waitForPage(refreshSections) // events queue until PostHog is ready, so this does not wait for the download
     if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 4000 })
     else setTimeout(start, 1500)
   }
